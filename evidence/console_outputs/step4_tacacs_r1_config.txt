@@ -1,0 +1,232 @@
+Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+
+Press ENTER to get the prompt.
+
+!!
+
+!!Please use "show ip address trusted list" command      !!
+
+!!to display a list of valid ip addresses for incoming   !!
+
+!!H.323 or SIP trunk calls.                              !!
+
+!!                                                       !!
+
+!!Additional valid ip addresses can be added via the     !!
+
+!!following command line:                                !!
+
+!!  voice service voip                                   !!
+
+!!   ip address trusted list                             !!
+
+!!    ipv4 <ipv4-address> [<ipv4 network-mask>]          !!
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Press RETURN to get started!
+
+*May  6 17:35:50.043: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+
+*May  6 17:35:57.615: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+
+*May  6 17:35:57.623: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+
+*May  6 17:35:57.631: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+
+*May  6 17:35:57.907: %SYS-5-CONFIG_I: Configured from memory by console
+
+*May  6 17:35:58.083: %SYS-5-RESTART: System restarted --
+
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.1(4)M2, RELEASE SOFTWARE (fc1)
+
+Technical Support: http://www.cisco.com/techsupport
+
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+
+Compiled Mon 26-Sep-11 21:34 by prod_rel_team
+
+*May  6 17:35:58.091: %SNMP-5-COLDSTART: SNMP agent on host R1 is undergoing a cold start
+
+*May  6 17:35:58.131: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+
+*May  6 17:35:58.131: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+
+*May  6 17:35:58.623: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to down
+
+*May  6 17:35:58.631: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to down
+
+*May  6 17:35:59.911: %LINK-5-CHANGED: Interface FastEthernet0/0, changed state to administratively down
+
+*May  6 17:35:59.931: %LINK-5-CHANGED: Interface FastEthernet0/1, changed state to administratively down
+
+R1#enable
+
+R1#conf t
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+R1(config)#hostname R1
+
+R1(config)#no ip domain-lookup
+
+R1(config)#interface FastEthernet0/0
+
+R1(config-if)#ip address 10.0.0.254 255.255.255.0
+
+R1(config-if)#no shutdown
+
+R1(config-if)#exit
+
+R1(config)#interface FastEthernet0/1
+
+R1(config-if)#ip address 10.0.1.254 255.255.255.0
+
+R1(config-if)#no shutdown
+
+R1(config-if)#
+
+*May  6 17:37:32.367: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+
+*May  6 17:37:33.367: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+R1(config-if)#exit
+
+R1(config)#username admin privilege 15 password 0 admin
+
+R1(config)#enable password cisco
+
+R1(config)#aaa new-model
+
+R1(config)#
+
+*May  6 17:37:35.563: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+
+*May  6 17:37:36.563: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up
+
+R1(config)#aaa authentication login default local
+
+R1(config)#line vty 0 4
+
+R1(config-line)#login authentication default
+
+R1(config-line)#transport input telnet
+
+R1(config-line)#exit
+
+R1(config)#end
+
+R1#terminal length 0
+
+R1#
+
+*May  6 17:37:41.571: %SYS-5-CONFIG_I: Configured from console by console
+
+R1#show ip interface brief
+
+Interface                  IP-Address      OK? Method Status                Protocol
+
+FastEthernet0/0            10.0.0.254      YES manual up                    up
+
+FastEthernet0/1            10.0.1.254      YES manual up                    up
+
+R1#show running-config | section aaa|username|tacacs|line vty|enable password
+
+enable password cisco
+
+aaa new-model
+
+aaa authentication login default local
+
+aaa session-id common
+
+username admin privilege 15 password 0 admin
+
+line vty 0 4
+
+transport input telnet
+
+R1#write memory
+
+Warning: Attempting to overwrite an NVRAM configuration previously written
+
+by a different version of the system image.
+
+Overwrite the previous NVRAM configuration?[confirm]
+
+Building configuration...
+
+[OK]
+
+R1#
+
+R1#
+### COMMAND: conf t
+conf t
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+R1(config)#
+### COMMAND: no aaa authentication login default local
+no aaa authentication login default local
+
+R1(config)#
+### COMMAND: tacacs server Server-T
+tacacs server Server-T
+
+R1(config-server-tacacs)#
+### COMMAND: address ipv4 10.0.0.1
+address ipv4 10.0.0.1
+
+R1(config-server-tacacs)#
+### COMMAND: key gns3
+key gns3
+
+R1(config-server-tacacs)#
+### COMMAND: exit
+exit
+
+R1(config)#
+### COMMAND: aaa authentication login default group tacacs+
+aaa authentication login default group tacacs+
+
+R1(config)#
+### COMMAND: aaa authorization exec default group tacacs+
+aaa authorization exec default group tacacs+
+
+R1(config)#
+### COMMAND: aaa authorization commands 15 default group tacacs+
+aaa authorization commands 15 default group tacacs+
+
+R1(config)#
+### COMMAND: aaa accounting exec default start-stop group tacacs+
+aaa accounting exec default start-stop group tacacs+
+
+R1(config)#
+### COMMAND: end
+end
+
+R1#
+### COMMAND: terminal length 0
+terminal length 0
+
+R1#
+
+*May  6 17:38:34.943: %SYS-5-CONFIG_I: Configured from console by console
+
+R1#
+### COMMAND: ping 10.0.0.1 repeat 2
+ping 10.0.0.1 repeat 2
+
+Type escape sequence to abort.
+
+Sending 2, 100-byte ICMP Echos to 10.0.0.1, timeout is 2 seconds:
+
+### COMMAND: show running-config | section aaa|tacacs|line vty
+
+### COMMAND: write memory
+.!
+
+Success rate is 50 percent (1/2), round-trip min/avg/max = 8/8/8 ms
+
+R1#

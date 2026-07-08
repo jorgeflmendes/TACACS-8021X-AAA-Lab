@@ -1,0 +1,85 @@
+reading from file /tmp/tacacs_final.pcap, link-type EN10MB (Ethernet)
+2026-05-06 17:50:22.710480 IP (tos 0x0, ttl 255, id 56468, offset 0, flags [none], proto TCP (6), length 44)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [S], cksum 0xc333 (correct), seq 1791385401, win 4128, options [mss 1460], length 0
+2026-05-06 17:50:22.710500 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 44)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [S.], cksum 0x8010 (correct), seq 246303123, ack 1791385402, win 64240, options [mss 1460], length 0
+2026-05-06 17:50:22.721997 IP (tos 0x0, ttl 255, id 56469, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0x829e (correct), seq 1, ack 1, win 4128, length 0
+2026-05-06 17:50:22.722043 IP (tos 0x0, ttl 255, id 56470, offset 0, flags [none], proto TCP (6), length 72)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0xb391 (correct), seq 1:33, ack 1, win 4128, length 32
+2026-05-06 17:50:22.722050 IP (tos 0x0, ttl 64, id 3259, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [.], cksum 0x97cd (correct), seq 1, ack 33, win 64208, length 0
+2026-05-06 17:50:22.722467 IP (tos 0x0, ttl 64, id 3260, offset 0, flags [DF], proto TCP (6), length 67)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [P.], cksum 0x93c5 (correct), seq 1:28, ack 33, win 64208, length 27
+2026-05-06 17:50:22.932661 IP (tos 0x0, ttl 255, id 56471, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0x827e (correct), seq 33, ack 28, win 4101, length 0
+2026-05-06 17:50:23.701732 IP (tos 0x0, ttl 255, id 56472, offset 0, flags [none], proto TCP (6), length 61)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0xcbf7 (correct), seq 33:54, ack 28, win 4101, length 21
+2026-05-06 17:50:23.701858 IP (tos 0x0, ttl 64, id 3261, offset 0, flags [DF], proto TCP (6), length 67)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [P.], cksum 0xcf72 (correct), seq 28:55, ack 54, win 64187, length 27
+2026-05-06 17:50:23.912122 IP (tos 0x0, ttl 255, id 56473, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0x8269 (correct), seq 54, ack 55, win 4074, length 0
+2026-05-06 17:50:24.700343 IP (tos 0x0, ttl 255, id 56474, offset 0, flags [none], proto TCP (6), length 61)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0xcebf (correct), seq 54:75, ack 55, win 4074, length 21
+2026-05-06 17:50:24.700475 IP (tos 0x0, ttl 64, id 3262, offset 0, flags [DF], proto TCP (6), length 60)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [P.], cksum 0x3c32 (correct), seq 55:75, ack 75, win 64166, length 20
+2026-05-06 17:50:24.711045 IP (tos 0x0, ttl 255, id 56475, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [FP.], cksum 0x824b (correct), seq 75, ack 75, win 4054, length 0
+2026-05-06 17:50:24.711118 IP (tos 0x0, ttl 64, id 3263, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.58787: Flags [F.], cksum 0x9782 (correct), seq 75, ack 76, win 64165, length 0
+2026-05-06 17:50:24.711327 IP (tos 0x0, ttl 255, id 13656, offset 0, flags [none], proto TCP (6), length 44)
+10.0.0.254.36341 > 10.0.0.1.49: Flags [S], cksum 0x0917 (correct), seq 1917479296, win 4128, options [mss 1460], length 0
+2026-05-06 17:50:24.711346 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 44)
+10.0.0.1.49 > 10.0.0.254.36341: Flags [S.], cksum 0x808c (correct), seq 2683108795, ack 1917479297, win 64240, options [mss 1460], length 0
+2026-05-06 17:50:24.723078 IP (tos 0x0, ttl 255, id 56476, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.58787 > 10.0.0.1.49: Flags [.], cksum 0x8252 (correct), seq 76, ack 76, win 4054, length 0
+2026-05-06 17:50:24.723099 IP (tos 0x0, ttl 255, id 13657, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.36341 > 10.0.0.1.49: Flags [.], cksum 0x831a (correct), seq 1, ack 1, win 4128, length 0
+2026-05-06 17:50:24.723243 IP (tos 0x0, ttl 255, id 13658, offset 0, flags [none], proto TCP (6), length 95)
+10.0.0.254.36341 > 10.0.0.1.49: Flags [.], cksum 0x1595 (correct), seq 1:56, ack 1, win 4128, length 55
+2026-05-06 17:50:24.723279 IP (tos 0x0, ttl 64, id 27432, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.36341: Flags [.], cksum 0x9849 (correct), seq 1, ack 56, win 64185, length 0
+2026-05-06 17:50:24.723782 IP (tos 0x0, ttl 64, id 27433, offset 0, flags [DF], proto TCP (6), length 106)
+10.0.0.1.49 > 10.0.0.254.36341: Flags [P.], cksum 0x3cf1 (correct), seq 1:67, ack 56, win 64185, length 66
+2026-05-06 17:50:24.733602 IP (tos 0x0, ttl 255, id 13659, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.36341 > 10.0.0.1.49: Flags [FP.], cksum 0x82da (correct), seq 56, ack 67, win 4062, length 0
+2026-05-06 17:50:24.733653 IP (tos 0x0, ttl 64, id 27434, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.36341: Flags [F.], cksum 0x9806 (correct), seq 67, ack 57, win 64184, length 0
+2026-05-06 17:50:24.734283 IP (tos 0x0, ttl 255, id 63066, offset 0, flags [none], proto TCP (6), length 44)
+10.0.0.254.11814 > 10.0.0.1.49: Flags [S], cksum 0x2c04 (correct), seq 4129628807, win 4128, options [mss 1460], length 0
+2026-05-06 17:50:24.734299 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 44)
+10.0.0.1.49 > 10.0.0.254.11814: Flags [S.], cksum 0x926c (correct), seq 2902196665, ack 4129628808, win 64240, options [mss 1460], length 0
+2026-05-06 17:50:24.745055 IP (tos 0x0, ttl 255, id 13660, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.36341 > 10.0.0.1.49: Flags [.], cksum 0x82e1 (correct), seq 57, ack 68, win 4062, length 0
+2026-05-06 17:50:24.745071 IP (tos 0x0, ttl 255, id 63067, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.11814 > 10.0.0.1.49: Flags [.], cksum 0x94fa (correct), seq 1, ack 1, win 4128, length 0
+2026-05-06 17:50:24.745212 IP (tos 0x0, ttl 255, id 63068, offset 0, flags [none], proto TCP (6), length 115)
+10.0.0.254.11814 > 10.0.0.1.49: Flags [.], cksum 0x0841 (correct), seq 1:76, ack 1, win 4128, length 75
+2026-05-06 17:50:24.745220 IP (tos 0x0, ttl 64, id 58792, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.11814: Flags [.], cksum 0xaa29 (correct), seq 1, ack 76, win 64165, length 0
+2026-05-06 17:50:24.745732 IP (tos 0x0, ttl 64, id 58793, offset 0, flags [DF], proto TCP (6), length 59)
+10.0.0.1.49 > 10.0.0.254.11814: Flags [P.], cksum 0xbec6 (correct), seq 1:20, ack 76, win 64165, length 19
+2026-05-06 17:50:24.756491 IP (tos 0x0, ttl 255, id 63069, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.11814 > 10.0.0.1.49: Flags [FP.], cksum 0x94a6 (correct), seq 76, ack 20, win 4109, length 0
+2026-05-06 17:50:24.756528 IP (tos 0x0, ttl 64, id 58794, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.11814: Flags [F.], cksum 0xaa15 (correct), seq 20, ack 77, win 64164, length 0
+2026-05-06 17:50:24.766723 IP (tos 0x0, ttl 255, id 63070, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.11814 > 10.0.0.1.49: Flags [.], cksum 0x94ad (correct), seq 77, ack 21, win 4109, length 0
+2026-05-06 17:50:27.707199 IP (tos 0x0, ttl 255, id 42694, offset 0, flags [none], proto TCP (6), length 44)
+10.0.0.254.63905 > 10.0.0.1.49: Flags [S], cksum 0x8db1 (correct), seq 271178586, win 4128, options [mss 1460], length 0
+2026-05-06 17:50:27.707229 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 44)
+10.0.0.1.49 > 10.0.0.254.63905: Flags [S.], cksum 0x7e43 (correct), seq 2638513991, ack 271178587, win 64240, options [mss 1460], length 0
+2026-05-06 17:50:27.718189 IP (tos 0x0, ttl 255, id 42695, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.63905 > 10.0.0.1.49: Flags [.], cksum 0x80d1 (correct), seq 1, ack 1, win 4128, length 0
+2026-05-06 17:50:27.718363 IP (tos 0x0, ttl 255, id 42696, offset 0, flags [none], proto TCP (6), length 200)
+10.0.0.254.63905 > 10.0.0.1.49: Flags [.], cksum 0xfeef (correct), seq 1:161, ack 1, win 4128, length 160
+2026-05-06 17:50:27.718371 IP (tos 0x0, ttl 64, id 19961, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.63905: Flags [.], cksum 0x9600 (correct), seq 1, ack 161, win 64080, length 0
+2026-05-06 17:50:27.718931 IP (tos 0x0, ttl 64, id 19962, offset 0, flags [DF], proto TCP (6), length 59)
+10.0.0.1.49 > 10.0.0.254.63905: Flags [P.], cksum 0x0dfd (correct), seq 1:20, ack 161, win 64080, length 19
+2026-05-06 17:50:27.729687 IP (tos 0x0, ttl 255, id 42697, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.63905 > 10.0.0.1.49: Flags [FP.], cksum 0x8028 (correct), seq 161, ack 20, win 4109, length 0
+2026-05-06 17:50:27.729754 IP (tos 0x0, ttl 64, id 19963, offset 0, flags [DF], proto TCP (6), length 40)
+10.0.0.1.49 > 10.0.0.254.63905: Flags [F.], cksum 0x95ec (correct), seq 20, ack 162, win 64079, length 0
+2026-05-06 17:50:27.739889 IP (tos 0x0, ttl 255, id 42698, offset 0, flags [none], proto TCP (6), length 40)
+10.0.0.254.63905 > 10.0.0.1.49: Flags [.], cksum 0x802f (correct), seq 162, ack 21, win 4109, length 0

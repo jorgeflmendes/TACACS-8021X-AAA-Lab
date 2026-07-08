@@ -1,0 +1,160 @@
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=7 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=40) - Flags 0x00
+EAP-PEAP: received 34 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=5): 01 07 00 05 01
+EAP-PEAP: received Phase 2: code=1 identifier=7 length=5
+EAP-PEAP: Phase 2 Request: type=1
+EAP: using real identity - hexdump_ascii(len=3):
+62 6f 62                                          bob
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=8): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 33 bytes left to be sent out (of total 33 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x55f724280430
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=43): 02 00 00 27 02 07 00 27 19 00 17 03 03 00 1c 64 a5 4e 44 ee c2 16 30 86 e8 84 9a 36 5d 99 63 0e f3 a3 73 5c 60 15 e2 d0 05 24 12
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=78
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=78): 03 00 00 4a 01 08 00 4a 19 00 17 03 03 00 3f 44 7a 66 91 e9 ff 19 aa 82 22 b2 4f b0 5f 3a 48 f4 68 64 c5 10 e7 bb b2 0f 80 fe 19 85 96 12 f4 fb 53 0e a6 38 e1 1a b1 07 1b 6f 6e 78 72 c6 42 d0 a1 0f 4c de 1c 66 6d 9c d3 b0 62 ca a8 83
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=8 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=74) - Flags 0x00
+EAP-PEAP: received 68 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=39): 1a 01 08 00 26 10 2c c7 88 93 89 ca b0 44 8e 19 43 b5 98 30 e8 6f 66 72 65 65 72 61 64 69 75 73 2d 33 2e 30 2e 32 30
+EAP-PEAP: received Phase 2: code=1 identifier=8 length=43
+EAP-PEAP: Phase 2 Request: type=26
+EAP-PEAP: Selected Phase 2 EAP vendor 0 method 26
+EAP-MSCHAPV2: RX identifier 8 mschapv2_id 8
+EAP-MSCHAPV2: Received challenge
+EAP-MSCHAPV2: Authentication Servername - hexdump_ascii(len=17):
+66 72 65 65 72 61 64 69 75 73 2d 33 2e 30 2e 32   freeradius-3.0.2
+30                                                0
+EAP-MSCHAPV2: Generating Challenge Response
+Get randomness: len=16 entropy=1
+MSCHAPV2: Identity - hexdump_ascii(len=3):
+62 6f 62                                          bob
+MSCHAPV2: Username - hexdump_ascii(len=3):
+62 6f 62                                          bob
+MSCHAPV2: auth_challenge - hexdump(len=16): 2c c7 88 93 89 ca b0 44 8e 19 43 b5 98 30 e8 6f
+MSCHAPV2: peer_challenge - hexdump(len=16): ca ea 23 69 1c 51 df 87 2a 84 3a 14 2f 25 0e 21
+MSCHAPV2: username - hexdump_ascii(len=3):
+62 6f 62                                          bob
+MSCHAPV2: password - hexdump_ascii(len=4): [REMOVED]
+MSCHAPV2: NT Response - hexdump(len=24): 6a 48 c5 21 9e 3d ba 28 32 8e 42 a6 c3 23 0f 31 54 79 e3 44 68 b6 5e 2f
+MSCHAPV2: Auth Response - hexdump(len=20): ab c1 bc b2 9a 6f 04 5f 2c bb 7f f2 4d f0 c1 0b 7f 46 12 19
+MSCHAPV2: Master Key - hexdump(len=16): [REMOVED]
+EAP-MSCHAPV2: TX identifier 8 mschapv2_id 8 (response)
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=62): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 87 bytes left to be sent out (of total 87 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x55f72427cf60
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=97): 02 00 00 5d 02 08 00 5d 19 00 17 03 03 00 52 64 a5 4e 44 ee c2 16 31 14 f1 cb e2 25 c9 04 30 39 24 6f b2 02 87 2f a4 fa 13 5e 8e 68 68 8c b3 8a b1 c3 92 c5 32 8d a7 22 95 31 c1 f7 c6 8e 66 6c 4f 0b 02 20 d1 9d 20 64 7b af 8d 87 e4 16 61 a7 21 ba d2 e4 18 e8 69 8f 5d a3 2d 6b c6 0a 5f cc 0d
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=86
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=86): 03 00 00 52 01 09 00 52 19 00 17 03 03 00 47 44 7a 66 91 e9 ff 19 ab a0 49 c9 72 ef ef 6f 09 4a c8 f7 b5 12 c5 bb 85 e1 d1 3f 56 4c 51 58 f6 c3 05 fb cc f0 d3 a9 3c a7 33 23 19 2d 51 3d 68 19 84 8d 5b a5 74 4c a3 59 a6 de 37 92 c0 fb a6 d5 f1 5f 4f c8 f4 5c
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=9 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=82) - Flags 0x00
+EAP-PEAP: received 76 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=47): 1a 03 08 00 2e 53 3d 41 42 43 31 42 43 42 32 39 41 36 46 30 34 35 46 32 43 42 42 37 46 46 32 34 44 46 30 43 31 30 42 37 46 34 36 31 32 31 39
+EAP-PEAP: received Phase 2: code=1 identifier=9 length=51
+EAP-PEAP: Phase 2 Request: type=26
+EAP-MSCHAPV2: RX identifier 9 mschapv2_id 8
+EAP-MSCHAPV2: Received success
+EAP-MSCHAPV2: Success message - hexdump_ascii(len=0):
+EAP-MSCHAPV2: Authentication succeeded
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=6): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 31 bytes left to be sent out (of total 31 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x55f724280430
+EAP: Session-Id - hexdump(len=65): 19 23 b3 72 4b da e5 07 28 e0 1d 96 3c 6a c1 da 29 d5 3e 49 10 c4 a7 d3 13 5c 78 c6 88 95 94 b2 07 e4 c3 42 31 e5 65 54 8d e4 4c ef 8e 48 d3 a2 78 e6 4c 62 db 7b 93 8a 92 66 b2 c9 49 52 99 dd bc
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=41): 02 00 00 25 02 09 00 25 19 00 17 03 03 00 1a 64 a5 4e 44 ee c2 16 32 4b 61 b1 28 cb 6b 23 70 d9 d2 0f 5f 03 59 3e d1 2e 0d
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=50
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=50): 03 00 00 2e 01 0a 00 2e 19 00 17 03 03 00 23 44 7a 66 91 e9 ff 19 ac bd 40 42 6b a7 fa 21 47 4b de d3 7e ba c8 82 e1 26 fd fb b7 fd 15 0a d5 89 83 b6
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=10 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=46) - Flags 0x00
+EAP-PEAP: received 40 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=11): 01 0a 00 0b 21 80 03 00 02 00 01
+EAP-PEAP: received Phase 2: code=1 identifier=10 length=11
+EAP-PEAP: Phase 2 Request: type=33
+EAP-TLV: Received TLVs - hexdump(len=6): 80 03 00 02 00 01
+EAP-TLV: Result TLV - hexdump(len=2): 00 01
+EAP-TLV: TLV Result - Success - EAP-TLV/Phase2 Completed
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=11): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 40 bytes left to be sent out (of total 40 bytes)
+EAP: method process -> ignore=FALSE methodState=DONE decision=UNCOND_SUCC eapRespData=0x55f72427d2e0
+EAP: Session-Id - hexdump(len=65): 19 23 b3 72 4b da e5 07 28 e0 1d 96 3c 6a c1 da 29 d5 3e 49 10 c4 a7 d3 13 5c 78 c6 88 95 94 b2 07 e4 c3 42 31 e5 65 54 8d e4 4c ef 8e 48 d3 a2 78 e6 4c 62 db 7b 93 8a 92 66 b2 c9 49 52 99 dd bc
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=50): 02 00 00 2e 02 0a 00 2e 19 00 17 03 03 00 23 64 a5 4e 44 ee c2 16 33 52 3d c0 13 d8 9c d4 c8 47 96 fc 37 7b da be 2a da 04 be 61 a0 f7 bd 6e d2 0d 4b
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=46
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=46): 03 00 00 04 03 0a 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Success
+EAP: Status notification: completion (param=success)
+EAP: EAP entering state SUCCESS
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+EAPOL: IEEE 802.1X for plaintext connection; no EAPOL-Key frames required
+eth0: WPA: EAPOL processing complete
+eth0: Cancelling authentication timeout
+eth0: State: ASSOCIATED -> COMPLETED
+eth0: CTRL-EVENT-CONNECTED - Connection to 01:80:c2:00:00:03 completed [id=0 id_str=]
+EAPOL: SUPP_PAE entering state AUTHENTICATED
+EAPOL: Supplicant port status: Authorized
+EAPOL: SUPP_BE entering state RECEIVE
+EAPOL: SUPP_BE entering state SUCCESS
+EAPOL: SUPP_BE entering state IDLE
+EAPOL authentication completed - result=SUCCESS

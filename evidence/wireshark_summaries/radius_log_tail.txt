@@ -1,0 +1,180 @@
+(8)       [files] = ok
+(8)       [expiration] = noop
+(8)       [logintime] = noop
+(8) pap: WARNING: Auth-Type already set.  Not setting to PAP
+(8)       [pap] = noop
+(8)     } # authorize = updated
+(8)   Found Auth-Type = eap
+(8)   # Executing group from file /etc/freeradius/3.0/sites-enabled/inner-tunnel
+(8)     authenticate {
+(8) eap: Expiring EAP session with state 0x73f0a3eb72f9b95c
+(8) eap: Finished EAP session with state 0x73f0a3eb72f9b95c
+(8) eap: Previous EAP request found for state 0x73f0a3eb72f9b95c, released from the list
+(8) eap: Peer sent packet with method EAP MSCHAPv2 (26)
+(8) eap: Calling submodule eap_mschapv2 to process data
+(8) eap: Sending EAP Success (code 3) ID 9 length 4
+(8) eap: Freeing handler
+(8)       [eap] = ok
+(8)     } # authenticate = ok
+(8)   # Executing section post-auth from file /etc/freeradius/3.0/sites-enabled/inner-tunnel
+(8)     post-auth {
+(8)       if (0) {
+(8)       if (0)  -> FALSE
+(8)     } # post-auth = noop
+(8) } # server inner-tunnel
+(8) Virtual server sending reply
+(8)   Service-Type = Framed-User
+(8)   MS-MPPE-Encryption-Policy = Encryption-Allowed
+(8)   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
+(8)   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
+(8)   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8)   EAP-Message = 0x03090004
+(8)   Message-Authenticator = 0x00000000000000000000000000000000
+(8)   User-Name = "bob"
+(8) eap_peap: Got tunneled reply code 2
+(8) eap_peap:   Service-Type = Framed-User
+(8) eap_peap:   MS-MPPE-Encryption-Policy = Encryption-Allowed
+(8) eap_peap:   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
+(8) eap_peap:   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
+(8) eap_peap:   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8) eap_peap:   EAP-Message = 0x03090004
+(8) eap_peap:   Message-Authenticator = 0x00000000000000000000000000000000
+(8) eap_peap:   User-Name = "bob"
+(8) eap_peap: Got tunneled reply RADIUS code 2
+(8) eap_peap:   Service-Type = Framed-User
+(8) eap_peap:   MS-MPPE-Encryption-Policy = Encryption-Allowed
+(8) eap_peap:   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
+(8) eap_peap:   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
+(8) eap_peap:   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8) eap_peap:   EAP-Message = 0x03090004
+(8) eap_peap:   Message-Authenticator = 0x00000000000000000000000000000000
+(8) eap_peap:   User-Name = "bob"
+(8) eap_peap: Tunneled authentication was successful
+(8) eap_peap: SUCCESS
+(8) eap: Sending EAP Request (code 1) ID 10 length 46
+(8) eap: EAP session adding &reply:State = 0xd3852a4bdb8f3377
+(8)     [eap] = handled
+(8)   } # authenticate = handled
+(8) Using Post-Auth-Type Challenge
+(8) # Executing group from file /etc/freeradius/3.0/sites-enabled/default
+(8)   Challenge { ... } # empty sub-section is ignored
+(8) session-state: Saving cached attributes
+(8)   TLS-Session-Cipher-Suite = "ECDHE-RSA-AES256-GCM-SHA384"
+(8)   TLS-Session-Version = "TLS 1.2"
+(8) Sent Access-Challenge Id 9 from 10.1.1.50:1812 to 10.1.1.100:1645 length 0
+(8)   EAP-Message = 0x010a002e19001703030023447a6691e9ff19acbd40426ba7fa21474bded37ebac882e126fdfbb7fd150ad58983b6
+(8)   Message-Authenticator = 0x00000000000000000000000000000000
+(8)   State = 0xd3852a4bdb8f3377d0f62db21e5b2cfe
+(8) Finished request
+Thread 2 waiting to be assigned a request
+Thread 1 got semaphore
+Thread 1 handling request 9, (2 handled so far)
+(9) Received Access-Request Id 10 from 10.1.1.100:1645 to 10.1.1.50:1812 length 301
+(9)   User-Name = "bob"
+(9)   Service-Type = Framed-User
+(9)   Cisco-AVPair = "service-type=Framed"
+(9)   Framed-MTU = 1500
+(9)   Called-Station-Id = "0C-E7-67-8E-00-00"
+(9)   Calling-Station-Id = "02-42-6C-24-3A-00"
+(9)   EAP-Message = 0x020a002e1900170303002364a54e44eec21633523dc013d89cd4c84796fc377bdabe2ada04be61a0f7bd6ed20d4b
+(9)   Message-Authenticator = 0x5b681b3d5f6001eef7159522dea14d21
+(9)   Cisco-AVPair = "audit-session-id=0A0101640000000C000F8629"
+(9)   Cisco-AVPair = "method=dot1x"
+(9)   Framed-IP-Address = 10.1.1.20
+(9)   NAS-IP-Address = 10.1.1.100
+(9)   NAS-Port-Id = "GigabitEthernet0/0"
+(9)   NAS-Port-Type = Ethernet
+(9)   NAS-Port = 50000
+(9)   State = 0xd3852a4bdb8f3377d0f62db21e5b2cfe
+(9) Restoring &session-state
+(9)   &session-state:TLS-Session-Cipher-Suite = "ECDHE-RSA-AES256-GCM-SHA384"
+(9)   &session-state:TLS-Session-Version = "TLS 1.2"
+(9) # Executing section authorize from file /etc/freeradius/3.0/sites-enabled/default
+(9)   authorize {
+(9)     policy filter_username {
+(9)       if (&User-Name) {
+(9)       if (&User-Name)  -> TRUE
+(9)       if (&User-Name)  {
+(9)         if (&User-Name =~ / /) {
+(9)         if (&User-Name =~ / /)  -> FALSE
+(9)         if (&User-Name =~ /@[^@]*@/ ) {
+(9)         if (&User-Name =~ /@[^@]*@/ )  -> FALSE
+(9)         if (&User-Name =~ /\.\./ ) {
+(9)         if (&User-Name =~ /\.\./ )  -> FALSE
+(9)         if ((&User-Name =~ /@/) && (&User-Name !~ /@(.+)\.(.+)$/))  {
+(9)         if ((&User-Name =~ /@/) && (&User-Name !~ /@(.+)\.(.+)$/))   -> FALSE
+(9)         if (&User-Name =~ /\.$/)  {
+(9)         if (&User-Name =~ /\.$/)   -> FALSE
+(9)         if (&User-Name =~ /@\./)  {
+(9)         if (&User-Name =~ /@\./)   -> FALSE
+(9)       } # if (&User-Name)  = notfound
+(9)     } # policy filter_username = notfound
+(9)     [preprocess] = ok
+(9)     [chap] = noop
+(9)     [mschap] = noop
+(9)     [digest] = noop
+(9) suffix: Checking for suffix after "@"
+(9) suffix: No '@' in User-Name = "bob", looking up realm NULL
+(9) suffix: No such realm "NULL"
+(9)     [suffix] = noop
+(9) eap: Peer sent EAP Response (code 2) ID 10 length 46
+(9) eap: Continuing tunnel setup
+(9)     [eap] = ok
+(9)   } # authorize = ok
+(9) Found Auth-Type = eap
+(9) # Executing group from file /etc/freeradius/3.0/sites-enabled/default
+(9)   authenticate {
+(9) eap: Expiring EAP session with state 0xd3852a4bdb8f3377
+(9) eap: Finished EAP session with state 0xd3852a4bdb8f3377
+(9) eap: Previous EAP request found for state 0xd3852a4bdb8f3377, released from the list
+(9) eap: Peer sent packet with method EAP PEAP (25)
+(9) eap: Calling submodule eap_peap to process data
+(9) eap_peap: Continuing EAP-TLS
+(9) eap_peap: [eaptls verify] = ok
+(9) eap_peap: Done initial handshake
+(9) eap_peap: [eaptls process] = ok
+(9) eap_peap: Session established.  Decoding tunneled attributes
+(9) eap_peap: PEAP state send tlv success
+(9) eap_peap: Received EAP-TLV response
+(9) eap_peap: Success
+(9) eap: Sending EAP Success (code 3) ID 10 length 4
+(9) eap: Freeing handler
+(9)     [eap] = ok
+(9)   } # authenticate = ok
+(9) # Executing section post-auth from file /etc/freeradius/3.0/sites-enabled/default
+(9)   post-auth {
+(9)     if (session-state:User-Name && reply:User-Name && request:User-Name && (reply:User-Name == request:User-Name)) {
+(9)     if (session-state:User-Name && reply:User-Name && request:User-Name && (reply:User-Name == request:User-Name))  -> FALSE
+(9)     update {
+(9)       &reply::TLS-Session-Cipher-Suite += &session-state:TLS-Session-Cipher-Suite[*] -> 'ECDHE-RSA-AES256-GCM-SHA384'
+(9)       &reply::TLS-Session-Version += &session-state:TLS-Session-Version[*] -> 'TLS 1.2'
+(9)     } # update = noop
+(9)     [exec] = noop
+(9)     policy remove_reply_message_if_eap {
+(9)       if (&reply:EAP-Message && &reply:Reply-Message) {
+(9)       if (&reply:EAP-Message && &reply:Reply-Message)  -> FALSE
+(9)       else {
+(9)         [noop] = noop
+(9)       } # else = noop
+(9)     } # policy remove_reply_message_if_eap = noop
+(9)   } # post-auth = noop
+(9) Sent Access-Accept Id 10 from 10.1.1.50:1812 to 10.1.1.100:1645 length 0
+(9)   MS-MPPE-Recv-Key = 0xdac331352055b5bc72caedb99f9bf011844d21a5c2390337e3200a0f7bcc7ea8
+(9)   MS-MPPE-Send-Key = 0x8347319be722ba6eda3c4192a45ebf7a9f7a252b575f08c1413ad4d8dd9c3fb2
+(9)   EAP-Message = 0x030a0004
+(9)   Message-Authenticator = 0x00000000000000000000000000000000
+(9)   User-Name = "bob"
+(9) Finished request
+Thread 1 waiting to be assigned a request
+Waking up in 4.4 seconds.
+(0) Cleaning up request packet ID 1 with timestamp +1056
+(1) Cleaning up request packet ID 2 with timestamp +1056
+(2) Cleaning up request packet ID 3 with timestamp +1056
+(3) Cleaning up request packet ID 4 with timestamp +1056
+(4) Cleaning up request packet ID 5 with timestamp +1056
+(5) Cleaning up request packet ID 6 with timestamp +1056
+(6) Cleaning up request packet ID 7 with timestamp +1056
+(7) Cleaning up request packet ID 8 with timestamp +1056
+(8) Cleaning up request packet ID 9 with timestamp +1056
+(9) Cleaning up request packet ID 10 with timestamp +1056
+Ready to process requests

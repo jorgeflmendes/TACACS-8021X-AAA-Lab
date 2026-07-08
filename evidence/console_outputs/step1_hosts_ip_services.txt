@@ -1,0 +1,45 @@
+===== TACACS-Server =====
+### COMMAND: ip addr flush dev eth0; ip addr add 10.0.0.1/24 dev eth0; ip link set eth0 up; ip route replace default via 10.0.0.254; ps -ef | egrep "tac_plus|freeradius" | grep -v grep; ss -lntup | egrep ":49|:1812|:1813" || true
+root         304       1  0 17:35 pts/0    00:00:00 python3 /usr/local/bin/tac_plus_lite.py --key gns3 --acct /var/log/tac_plus.acct
+freerad      305       1  0 17:35 pts/0    00:00:00 freeradius -fxx -l /var/log/freeradius/radius.log
+root         306       1  0 17:35 pts/0    00:00:00 tail -f /var/log/tacacs+/tac_plus_lite.log /var/log/freeradius/radius.log
+udp     UNCONN   0        0                0.0.0.0:1812           0.0.0.0:*      users:(("freeradius",pid=305,fd=9))
+udp     UNCONN   0        0                0.0.0.0:1813           0.0.0.0:*      users:(("freeradius",pid=305,fd=10))
+udp     UNCONN   0        0              127.0.0.1:18120          0.0.0.0:*      users:(("freeradius",pid=305,fd=8))
+udp     UNCONN   0        0                   [::]:1812              [::]:*      users:(("freeradius",pid=305,fd=11))
+udp     UNCONN   0        0                   [::]:1813              [::]:*      users:(("freeradius",pid=305,fd=12))
+tcp     LISTEN   0        50               0.0.0.0:49             0.0.0.0:*      users:(("python3",pid=304,fd=3))
+
+===== TelnetClient =====
+### COMMAND: ip addr flush dev eth0; ip addr add 10.0.1.2/24 dev eth0; ip link set eth0 up; ip route replace default via 10.0.1.254; ip addr show eth0; ip route
+18: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:40:a8:81:00 brd ff:ff:ff:ff:ff:ff
+inet 10.0.1.2/24 scope global eth0
+valid_lft forever preferred_lft forever
+default via 10.0.1.254 dev eth0
+10.0.1.0/24 dev eth0 proto kernel scope link src 10.0.1.2
+
+===== RadiusServer =====
+### COMMAND: ip addr flush dev eth0; ip addr add 10.1.1.50/24 dev eth0; ip link set eth0 up; ip route replace default via 10.1.1.100; ps -ef | egrep "tac_plus|freeradius" | grep -v grep; ss -lnup | egrep ":1812|:1813" || true
+root         304       1  0 17:35 pts/0    00:00:00 python3 /usr/local/bin/tac_plus_lite.py --key gns3 --acct /var/log/tac_plus.acct
+freerad      305       1  0 17:35 pts/0    00:00:00 freeradius -fxx -l /var/log/freeradius/radius.log
+root         306       1  0 17:35 pts/0    00:00:00 tail -f /var/log/tacacs+/tac_plus_lite.log /var/log/freeradius/radius.log
+UNCONN    0         0                127.0.0.1:18120            0.0.0.0:*        users:(("freeradius",pid=305,fd=8))
+UNCONN    0         0                  0.0.0.0:1812             0.0.0.0:*        users:(("freeradius",pid=305,fd=9))
+UNCONN    0         0                  0.0.0.0:1813             0.0.0.0:*        users:(("freeradius",pid=305,fd=10))
+UNCONN    0         0                     [::]:1812                [::]:*        users:(("freeradius",pid=305,fd=11))
+UNCONN    0         0                     [::]:1813                [::]:*        users:(("freeradius",pid=305,fd=12))
+
+===== PC1 =====
+### COMMAND: ip addr flush dev eth0; ip addr add 10.1.1.10/24 dev eth0; ip link set eth0 up; ip route replace default via 10.1.1.100; ip addr show eth0
+20: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:be:37:de:00 brd ff:ff:ff:ff:ff:ff
+inet 10.1.1.10/24 scope global eth0
+valid_lft forever preferred_lft forever
+
+===== WPASupplicant =====
+### COMMAND: ip addr flush dev eth0; ip addr add 10.1.1.20/24 dev eth0; ip link set eth0 up; ip route replace default via 10.1.1.100; ip addr show eth0
+21: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:6c:24:3a:00 brd ff:ff:ff:ff:ff:ff
+inet 10.1.1.20/24 scope global eth0
+valid_lft forever preferred_lft forever

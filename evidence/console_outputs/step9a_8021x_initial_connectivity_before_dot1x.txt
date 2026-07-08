@@ -1,0 +1,211 @@
+SWITCH - valida??o inicial com portas em modo force-authorized
+
+F - Final Removal in progress
+
+I - Awaiting IIF ID allocation
+
+N - Waiting for AAA to come up
+
+P - Pushed Session
+
+R - Removing User Profile (multi-line status for details)
+
+U - Applying User Profile (multi-line status for details)
+
+X - Unknown Blocker
+
+SW-8021X#
+
+SW-8021X#enable
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#configure terminal
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/0
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control force-authorized
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#exit
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/2
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control force-authorized
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#end
+
+SW-8021X#
+
+SW-8021X#show running-config interface GigabitEthernet0/0
+
+Building configuration...
+
+Current configuration : 120 bytes
+
+!
+
+interface GigabitEthernet0/0
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#show running-config int
+
+===== PC1_to_RadiusServer =====
+$ ping -c 2 -W 1 10.1.1.50
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+64 bytes from 10.1.1.50: icmp_seq=1 ttl=64 time=41.9 ms
+64 bytes from 10.1.1.50: icmp_seq=2 ttl=64 time=16.8 ms
+
+--- 10.1.1.50 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 16.793/29.346/41.899/12.553 ms
+
+===== WPASupplicant_to_RadiusServer =====
+$ ping -c 2 -W 1 10.1.1.50
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+64 bytes from 10.1.1.50: icmp_seq=1 ttl=64 time=13.9 ms
+64 bytes from 10.1.1.50: icmp_seq=2 ttl=64 time=6.30 ms
+
+--- 10.1.1.50 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 6.295/10.105/13.915/3.810 ms
+
+===== RadiusServer_to_PC1 =====
+$ ping -c 2 -W 1 10.1.1.10
+PING 10.1.1.10 (10.1.1.10) 56(84) bytes of data.
+64 bytes from 10.1.1.10: icmp_seq=1 ttl=64 time=26.1 ms
+64 bytes from 10.1.1.10: icmp_seq=2 ttl=64 time=5.72 ms
+
+--- 10.1.1.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 5.715/15.904/26.093/10.189 ms
+
+===== RadiusServer_to_WPASupplicant =====
+$ ping -c 2 -W 1 10.1.1.20
+PING 10.1.1.20 (10.1.1.20) 56(84) bytes of data.
+64 bytes from 10.1.1.20: icmp_seq=1 ttl=64 time=22.9 ms
+64 bytes from 10.1.1.20: icmp_seq=2 ttl=64 time=12.4 ms
+
+--- 10.1.1.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1006ms
+rtt min/avg/max/mdev = 12.357/17.616/22.875/5.259 ms
+
+SWITCH - reposi??o da pol?tica 802.1X
+
+e
+
+*May  6 23:44:42.502: %SYS-5-CONFIG_I: Configured from console by consolerface GigabitEthernet0/2
+
+Building configuration...
+
+Current configuration : 120 bytes
+
+!
+
+interface GigabitEthernet0/2
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#enable
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#configure terminal
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/0
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control auto
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#exit
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/2
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control auto
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#end
+
+SW-8021X#
+
+SW-8021X#show running-config interface GigabitEthernet0/0
+
+Building configuration...
+
+*May  6 23:44:58.316: %SYS-5-CONFIG_I: Configured from console by console
+
+Current configuration : 154 bytes
+
+!
+
+interface GigabitEthernet0/0
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+authentication port-control auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#show running-config interface GigabitEthe

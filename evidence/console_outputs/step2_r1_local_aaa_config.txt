@@ -1,0 +1,277 @@
+Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+
+Press ENTER to get the prompt.
+
+S. laws governing Cisco cryptographic products may be found at:
+
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+
+export@cisco.com.
+
+Cisco 7206VXR (NPE400) processor (revision A) with 491520K/32768K bytes of memory.Installed image archive
+
+Processor board ID 4279256517
+
+R7000 CPU at 150MHz, Implementation 39, Rev 2.1, 256KB L2, 512KB L3 Cache
+
+6 slot VXR midplane, Version 2.1
+
+Last reset from power-on
+
+PCI bus mb0_mb1 (Slots 0, 1, 3 and 5) has a capacity of 600 bandwidth points.
+
+Current configuration on bus mb0_mb1 has a total of 400 bandwidth points.
+
+This configuration is within the PCI bus capacity and is supported.
+
+PCI bus mb2 (Slots 2, 4, 6) has a capacity of 600 bandwidth points.
+
+Current configuration on bus mb2 has a total of 0 bandwidth points
+
+This configuration is within the PCI bus capacity and is supported.
+
+Please refer to the following document "Cisco 7200 Series Port Adaptor
+
+Hardware Configuration Guidelines" on Cisco.com <http://www.cisco.com>
+
+for c7200 bandwidth points oversubscription and usage guidelines.
+
+2 FastEthernet interfaces
+
+509K bytes of NVRAM.
+
+8192K bytes of Flash internal SIMM (Sector size 256K).
+
+SETUP: new interface FastEthernet0/0 placed in "shutdown" state
+
+SETUP: new interface FastEthernet0/1 placed in "shutdown" state
+
+% Crashinfo may not be recovered at bootflash:crashinfo
+
+% This file system device reports an error
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+!!By default, the following "voice service voip"         !!
+
+!!sub-command is enabled:                                !!
+
+!!   ip address trusted authenticate                     !!
+
+!!                                                       !!
+
+!!The command enables the ip address authentication      !!
+
+!!on incoming H.323 or SIP trunk calls for toll fraud    !!
+
+!!prevention supports.                                   !!
+
+!!                                                       !!
+
+!!Please use "show ip address trusted list" command      !!
+
+!!to display a list of valid ip addresses for incoming   !!
+
+!!H.323 or SIP trunk calls.                              !!
+
+!!                                                       !!
+
+!!Additional valid ip addresses can be added via the     !!
+
+!!following command line:                                !!
+
+!!  voice service voip                                   !!
+
+!!   ip address trusted list                             !!
+
+!!    ipv4 <ipv4-address> [<ipv4 network-mask>]          !!
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Press RETURN to get started!
+
+*May  6 17:35:50.043: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+
+*May  6 17:35:57.615: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+
+*May  6 17:35:57.623: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+
+*May  6 17:35:57.631: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+
+*May  6 17:35:57.907: %SYS-5-CONFIG_I: Configured from memory by console
+
+*May  6 17:35:58.083: %SYS-5-RESTART: System restarted --
+
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.1(4)M2, RELEASE SOFTWARE (fc1)
+
+Technical Support: http://www.cisco.com/techsupport
+
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+
+Compiled Mon 26-Sep-11 21:34 by prod_rel_team
+
+*May  6 17:35:58.091: %SNMP-5-COLDSTART: SNMP agent on host R1 is undergoing a cold start
+
+*May  6 17:35:58.131: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+
+*May  6 17:35:58.131: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+
+*May  6 17:35:58.623: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to down
+
+*May  6 17:35:58.631: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to down
+
+*May  6 17:35:59.911: %LINK-5-CHANGED: Interface FastEthernet0/0, changed state to administratively down
+
+*May  6 17:35:59.931: %LINK-5-CHANGED: Interface FastEthernet0/1, changed state to administratively down
+
+R1#
+### COMMAND: enable
+enable
+
+R1#
+### COMMAND: conf t
+conf t
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+R1(config)#
+### COMMAND: hostname R1
+hostname R1
+
+R1(config)#
+### COMMAND: no ip domain-lookup
+no ip domain-lookup
+
+R1(config)#
+### COMMAND: interface FastEthernet0/0
+interface FastEthernet0/0
+
+R1(config-if)#
+### COMMAND: ip address 10.0.0.254 255.255.255.0
+ip address 10.0.0.254 255.255.255.0
+
+R1(config-if)#
+### COMMAND: no shutdown
+no shutdown
+
+R1(config-if)#
+### COMMAND: exit
+exit
+
+R1(config)#
+### COMMAND: interface FastEthernet0/1
+interface FastEthernet0/1
+
+R1(config-if)#
+### COMMAND: ip address 10.0.1.254 255.255.255.0
+ip address 10.0.1.254 255.255.255.0
+
+R1(config-if)#
+### COMMAND: no shutdown
+no shutdown
+
+R1(config-if)#
+
+*May  6 17:37:32.367: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+
+*May  6 17:37:33.367: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+R1(config-if)#
+### COMMAND: exit
+exit
+
+R1(config)#
+### COMMAND: username admin privilege 15 password 0 admin
+username admin privilege 15 password 0 admin
+
+R1(config)#
+### COMMAND: enable password cisco
+enable password cisco
+
+R1(config)#
+### COMMAND: aaa new-model
+aaa new-model
+
+R1(config)#
+
+*May  6 17:37:35.563: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+
+*May  6 17:37:36.563: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up
+
+R1(config)#
+### COMMAND: aaa authentication login default local
+aaa authentication login default local
+
+R1(config)#
+### COMMAND: line vty 0 4
+line vty 0 4
+
+R1(config-line)#
+### COMMAND: login authentication default
+login authentication default
+
+R1(config-line)#
+### COMMAND: transport input telnet
+transport input telnet
+
+R1(config-line)#
+### COMMAND: exit
+exit
+
+R1(config)#
+### COMMAND: end
+end
+
+R1#
+### COMMAND: terminal length 0
+terminal length 0
+
+R1#
+
+*May  6
+### COMMAND: show ip interface brief
+17:37:41.571: %SYS-5-CONFIG_I: Configured from console by console
+
+R1#show ip interface brief
+
+Interface                  IP-Address      OK? Method Status                Protocol
+
+FastEthernet0/0            10.0.0.254      YES manual up                    up
+
+FastEthernet0/1            10.0.1.254      YES manual up                    up
+
+R1#
+### COMMAND: show running-config | section aaa|username|tacacs|line vty|enable password
+show running-config | section aaa|username|tacacs|line vty|enable password
+
+enable password cisco
+
+aaa new-model
+
+aaa authentication login default local
+
+aaa session-id common
+
+username admin privilege 15 password 0 admin
+
+line vty 0 4
+
+transport input telnet
+
+R1#
+### COMMAND: write memory
+write memory
+
+Warning: Attempting to overwrite an NVRAM configuration previously written
+
+by a different version of the system image.
+
+Overwrite the previous NVRAM configuration?[confirm]
+
+Building configuration...
+
+[OK]
+
+R1#

@@ -1,0 +1,105 @@
+### COMMAND: timeout 15 sh -c '(sleep 1; echo gns3; sleep 1; echo gns3; sleep 1; echo "show privilege"; sleep 1; echo "configure terminal"; sleep 1; echo "end"; sleep 1; echo exit) | telnet 10.0.1.254'
+Trying 10.0.1.254...
+Connected to 10.0.1.254.
+Escape character is '^]'.
+Username:gns3
+
+Password:gns3
+
+OK
+
+authorized
+
+R1#show privilege
+
+Current privilege level is 15
+
+R1#configure terminal
+
+authorized
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+R1(config)#end
+
+R1#Connection closed by foreign host.
+
+### COMMAND: timeout 15 sh -c '(sleep 1; echo readonly; sleep 1; echo gns3; sleep 1; echo "show privilege"; sleep 1; echo "show clock"; sleep 1; echo "configure terminal"; sleep 1; echo exit) | telnet 10.0.1.254'
+Trying 10.0.1.254...
+Connected to 10.0.1.254.
+Escape character is '^]'.
+Username:readonly
+
+Password:gns3
+
+OK
+
+authorized
+
+R1>show privilege
+
+Current privilege level is 1
+
+R1>show clock
+
+*17:44:56.247 UTC Wed May 6 2026
+
+R1>configure terminal
+
+^
+
+% Invalid input detected at '^' marker.
+
+R1>Connection closed by foreign host.
+
+### SERVER COMMAND: cat /etc/tacacs+/tac_plus.conf
+key = "gns3"
+
+user = gns3 {
+default service = permit
+login = cleartext "gns3"
+service = exec {
+priv-lvl = 15
+}
+}
+
+user = readonly {
+login = cleartext "gns3"
+service = exec {
+priv-lvl = 1
+}
+cmd = show {
+permit .*
+}
+cmd = exit {
+permit .*
+}
+default command = deny
+}
+
+### SERVER COMMAND: cat /var/log/tac_plus.acct | tail -12
+1778089239	accounting	user=gns3	acct=start task_id=6 timezone=UTC service=shell
+1778089240	accounting	user=gns3	acct=stop task_id=6 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=1 stop_time=1778089239
+1778089305	accounting	user=gns3	acct=start task_id=8 timezone=UTC service=shell
+1778089307	accounting	user=gns3	acct=stop task_id=8 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=2 stop_time=1778089306
+1778089346	accounting	user=gns3	acct=start task_id=9 timezone=UTC service=shell
+1778089350	accounting	user=gns3	acct=stop task_id=9 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=4 stop_time=1778089349
+1778089458	accounting	user=readonly	acct=start task_id=12 timezone=UTC service=shell
+1778089462	accounting	user=readonly	acct=stop task_id=12 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=4 stop_time=1778089461
+1778089488	accounting	user=gns3	acct=start task_id=13 timezone=UTC service=shell
+1778089492	accounting	user=gns3	acct=stop task_id=13 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=4 stop_time=1778089492
+1778089495	accounting	user=readonly	acct=start task_id=14 timezone=UTC service=shell
+1778089499	accounting	user=readonly	acct=stop task_id=14 timezone=UTC service=shell disc-cause=1 disc-cause-ext=9 pre-session-time=2 elapsed_time=4 stop_time=1778089498
+
+### SERVER COMMAND: cat /tmp/tacdebug.log | tail -30
+tac_plus_lite listening on 0.0.0.0:49
+AUTHOR user='readonly' args=['service=shell', 'cmd*']
+ACCT user='readonly' args=['acct=start', 'task_id=12', 'timezone=UTC', 'service=shell']
+ACCT user='readonly' args=['acct=stop', 'task_id=12', 'timezone=UTC', 'service=shell', 'disc-cause=1', 'disc-cause-ext=9', 'pre-session-time=2', 'elapsed_time=4', 'stop_time=1778089461']
+AUTHOR user='gns3' args=['service=shell', 'cmd*']
+ACCT user='gns3' args=['acct=start', 'task_id=13', 'timezone=UTC', 'service=shell']
+AUTHOR user='gns3' args=['service=shell', 'cmd=configure', 'cmd-arg=terminal', 'cmd-arg=<cr>']
+ACCT user='gns3' args=['acct=stop', 'task_id=13', 'timezone=UTC', 'service=shell', 'disc-cause=1', 'disc-cause-ext=9', 'pre-session-time=2', 'elapsed_time=4', 'stop_time=1778089492']
+AUTHOR user='readonly' args=['service=shell', 'cmd*']
+ACCT user='readonly' args=['acct=start', 'task_id=14', 'timezone=UTC', 'service=shell']
+ACCT user='readonly' args=['acct=stop', 'task_id=14', 'timezone=UTC', 'service=shell', 'disc-cause=1', 'disc-cause-ext=9', 'pre-session-time=2', 'elapsed_time=4', 'stop_time=1778089498']

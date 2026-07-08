@@ -1,0 +1,43 @@
+reading from file /tmp/eapol_8021x.pcap, link-type EN10MB (Ethernet)
+2026-05-06 17:53:09.529613 EAPOL start (1) v2, len 0
+2026-05-06 17:53:10.865676 EAP packet (0) v3, len 5, Request (1), id 1, len 5
+Type Identity (1)
+2026-05-06 17:53:10.865832 EAP packet (0) v2, len 8, Response (2), id 1, len 8
+Type Identity (1), Identity: bob
+2026-05-06 17:53:16.065371 EAP packet (0) v3, len 22, Request (1), id 2, len 22
+Type MD5-challenge (4)
+2026-05-06 17:53:16.065483 EAP packet (0) v2, len 6, Response (2), id 2, len 6
+Type Nak (3) unknown (25),
+2026-05-06 17:53:16.097509 EAP packet (0) v3, len 6, Request (1), id 3, len 6
+Type unknown (25)
+2026-05-06 17:53:16.098029 EAP packet (0) v2, len 200, Response (2), id 3, len 200
+Type unknown (25)
+2026-05-06 17:53:16.151278 EAP packet (0) v3, len 1004, Request (1), id 4, len 1004
+Type unknown (25)
+2026-05-06 17:53:16.151476 EAP packet (0) v2, len 6, Response (2), id 4, len 6
+Type unknown (25)
+2026-05-06 17:53:16.184155 EAP packet (0) v3, len 173, Request (1), id 5, len 173
+Type unknown (25)
+2026-05-06 17:53:16.186115 EAP packet (0) v2, len 136, Response (2), id 5, len 136
+Type unknown (25)
+2026-05-06 17:53:16.213110 EAP packet (0) v3, len 57, Request (1), id 6, len 57
+Type unknown (25)
+2026-05-06 17:53:16.213296 EAP packet (0) v2, len 6, Response (2), id 6, len 6
+Type unknown (25)
+2026-05-06 17:53:16.229142 EAP packet (0) v3, len 40, Request (1), id 7, len 40
+Type unknown (25)
+2026-05-06 17:53:16.229260 EAP packet (0) v2, len 39, Response (2), id 7, len 39
+Type unknown (25)
+2026-05-06 17:53:16.252940 EAP packet (0) v3, len 74, Request (1), id 8, len 74
+Type unknown (25)
+2026-05-06 17:53:16.253204 EAP packet (0) v2, len 93, Response (2), id 8, len 93
+Type unknown (25)
+2026-05-06 17:53:16.268422 EAP packet (0) v3, len 82, Request (1), id 9, len 82
+Type unknown (25)
+2026-05-06 17:53:16.268554 EAP packet (0) v2, len 37, Response (2), id 9, len 37
+Type unknown (25)
+2026-05-06 17:53:16.284209 EAP packet (0) v3, len 46, Request (1), id 10, len 46
+Type unknown (25)
+2026-05-06 17:53:16.284327 EAP packet (0) v2, len 46, Response (2), id 10, len 46
+Type unknown (25)
+2026-05-06 17:53:17.692329 EAP packet (0) v3, len 4, Success (3), id 10, len 4

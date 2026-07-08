@@ -1,0 +1,27 @@
+WIRESHARK - TACACS+ DECODED WITH KEY "saarKey"
+Columns: time source -> destination type seq flags session length fields
+
+01. 1778089822.722043 10.0.0.254:58787 -> 10.0.0.1:49 TACACS+ Authentication seq=1 flags=0x00 encrypted_body=True session=0x54b9673a len=20
+authen start action=1 priv_lvl=15 type=1 service=1 user="" port="tty2" rem_addr="10.0.1.2" data_len=0
+02. 1778089822.722467 10.0.0.1:49 -> 10.0.0.254:58787 TACACS+ Authentication seq=2 flags=0x00 encrypted_body=True session=0x54b9673a len=15
+authen reply status=GETUSER flags=0x00 server_msg="Username:"
+03. 1778089823.701732 10.0.0.254:58787 -> 10.0.0.1:49 TACACS+ Authentication seq=3 flags=0x00 encrypted_body=True session=0x54b9673a len=9
+authen continue user_msg="gns3" data_len=0 flags=0x00
+04. 1778089823.701858 10.0.0.1:49 -> 10.0.0.254:58787 TACACS+ Authentication seq=4 flags=0x00 encrypted_body=True session=0x54b9673a len=15
+authen reply status=GETPASS flags=0x00 server_msg="Password:"
+05. 1778089824.700343 10.0.0.254:58787 -> 10.0.0.1:49 TACACS+ Authentication seq=5 flags=0x00 encrypted_body=True session=0x54b9673a len=9
+authen continue user_msg="gns3" data_len=0 flags=0x00
+06. 1778089824.700475 10.0.0.1:49 -> 10.0.0.254:58787 TACACS+ Authentication seq=6 flags=0x00 encrypted_body=True session=0x54b9673a len=8
+authen reply status=PASS flags=0x00 server_msg="OK"
+07. 1778089824.723243 10.0.0.254:36341 -> 10.0.0.1:49 TACACS+ Authorization seq=1 flags=0x00 encrypted_body=True session=0x9b1fd368 len=43
+author request user="gns3" priv_lvl=15 service=1 args=['service=shell', 'cmd*']
+08. 1778089824.723782 10.0.0.1:49 -> 10.0.0.254:36341 TACACS+ Authorization seq=2 flags=0x00 encrypted_body=True session=0x9b1fd368 len=54
+author response status=PASS_ADD server_msg="authorized" args=['service=shell', 'priv-lvl=15', 'priv-lvl*15']
+09. 1778089824.745212 10.0.0.254:11814 -> 10.0.0.1:49 TACACS+ Accounting seq=1 flags=0x00 encrypted_body=True session=0x488365d7 len=63
+acct request flags=0x02 (start) user="gns3" args=['task_id=17', 'timezone=UTC', 'service=shell']
+10. 1778089824.745732 10.0.0.1:49 -> 10.0.0.254:11814 TACACS+ Accounting seq=2 flags=0x00 encrypted_body=True session=0x488365d7 len=7
+acct reply status=SUCCESS server_msg="OK"
+11. 1778089827.718363 10.0.0.254:63905 -> 10.0.0.1:49 TACACS+ Accounting seq=1 flags=0x00 encrypted_body=True session=0x73e548c6 len=148
+acct request flags=0x04 (stop) user="gns3" args=['task_id=17', 'timezone=UTC', 'service=shell', 'disc-cause=1', 'disc-cause-ext=9', 'pre-session-time=2', 'elapsed_time=3', 'stop_time=1778089826']
+12. 1778089827.718931 10.0.0.1:49 -> 10.0.0.254:63905 TACACS+ Accounting seq=2 flags=0x00 encrypted_body=True session=0x73e548c6 len=7
+acct reply status=SUCCESS server_msg="OK"

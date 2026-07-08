@@ -1,0 +1,188 @@
+DIAGN?STICO 802.1X P?S-AUTENTICA??O
+
+Switch
+terminal length 0
+
+SW-8021X#
+
+SW-8021X#show authentication sessions
+
+Interface    MAC Address    Method  Domain  Status Fg Session ID
+
+Gi0/0        0242.6c24.3a00 dot1x   DATA    Auth      0A0101640000000C000F8629
+
+Session count = 1
+
+Key to Session Events Blocked Status Flags:
+
+A - Applying Policy (multi-line status for details)
+
+D - Awaiting Deletion
+
+F - Final Removal in progress
+
+I - Awaiting IIF ID allocation
+
+N - Waiting for AAA to come up
+
+P - Pushed Session
+
+R - Removing User Profile (multi-line status for details)
+
+U - Applying User Profile (multi-line status for details)
+
+X - Unknown Blocker
+
+SW-8021X#
+
+SW-8021X#show mac address-table dynamic
+
+Mac Address Table
+
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+
+----    -----------       --------    -----
+
+1    0242.6c24.3a00    DYNAMIC     Gi0/0
+
+1    0242.76d2.3500    DYNAMIC     Gi0/1
+
+Total Mac Addresses for this criterion: 2
+
+SW-8021X#
+
+SW-8021X#show arp
+
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+
+Internet  10.1.1.10               0   0242.be37.de00  ARPA   Vlan1
+
+Internet  10.1.1.20               0   0242.6c24.3a00  ARPA   Vlan1
+
+Internet  10.1.1.50               0   0242.76d2.3500  ARPA   Vlan1
+
+Internet  10.1.1.100              -   0ce7.678e.8001  ARPA   Vlan1
+
+SW-8021X#
+
+SW-8021X#ping 10.1.1.50 repeat 3
+
+Type escape sequence to abort.
+
+Sending 3, 100-byte ICMP Echos to 10.1.1.50, timeout is 2 seconds:
+
+!!!
+
+Success rate is 100 percent (3/3), round-trip min/avg/max = 10/12/16 ms
+
+SW-8021X#ping 10.1.1.20 repeat 3
+
+Type escape sequence to abort.
+
+Sending 3, 100-byte ICMP Echos to 10.1.1.20, timeout is 2 seconds:
+
+!!!
+
+Success rate is 100 percent (3/3), round-trip min/avg/max = 8/30/73 ms
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/0 details
+
+Interface:  GigabitEthernet0/0
+
+MAC Address:  0242.6c24.3a00
+
+IPv6 Address:  Unknown
+
+IPv4 Address:  10.1.1.20
+
+User-Name:  bob
+
+Status:  Authorized
+
+Domain:  DATA
+
+Oper host mode:  single-host
+
+Oper control dir:  both
+
+Session timeout:  N/A
+
+Common Session ID:  0A0101640000000C000F8629
+
+Acct Session ID:  Unknown
+
+Handle:  0x30000001
+
+Current Policy:  POLICY_Gi0/0
+
+Local Policies:
+
+Service Template: DEFAULT_LINKSEC_POLICY_SHOULD_SECURE (priority 150)
+
+Security Policy:  Should Secure
+
+Security Status:  Link Unsecure
+
+Server Policies:
+
+Method status list:
+
+Method           State
+
+dot1x            Authc Success
+
+SW-8021X#
+
+SW-8021X#
+
+Hosts
+--- WPASupplicant ---
+10.1.1.50 dev eth0  FAILED
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.1.1.50                        (incomplete)                              eth0
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+64 bytes from 10.1.1.50: icmp_seq=1 ttl=64 time=22.3 ms
+64 bytes from 10.1.1.50: icmp_seq=2 ttl=64 time=4.15 ms
+64 bytes from 10.1.1.50: icmp_seq=3 ttl=64 time=4.63 ms
+64 bytes from 10.1.1.50: icmp_seq=4 ttl=64 time=6.48 ms
+64 bytes from 10.1.1.50: icmp_seq=5 ttl=64 time=5.22 ms
+
+--- 10.1.1.50 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4004ms
+rtt min/avg/max/mdev = 4.145/8.549/22.288/6.913 ms
+10.1.1.50 dev eth0 lladdr 02:42:76:d2:35:00 REACHABLE
+
+--- RadiusServer ---
+10.1.1.20 dev eth0 lladdr 02:42:6c:24:3a:00 DELAY
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 STALE
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.1.1.20                ether   02:42:6c:24:3a:00   C                     eth0
+10.1.1.100               ether   0c:e7:67:8e:80:01   C                     eth0
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+64 bytes from 10.1.1.50: icmp_seq=1 ttl=64 time=0.023 ms
+64 bytes from 10.1.1.50: icmp_seq=2 ttl=64 time=0.027 ms
+64 bytes from 10.1.1.50: icmp_seq=3 ttl=64 time=0.056 ms
+64 bytes from 10.1.1.50: icmp_seq=4 ttl=64 time=0.025 ms
+64 bytes from 10.1.1.50: icmp_seq=5 ttl=64 time=0.039 ms
+
+--- 10.1.1.50 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4089ms
+rtt min/avg/max/mdev = 0.023/0.034/0.056/0.012 ms
+10.1.1.20 dev eth0 lladdr 02:42:6c:24:3a:00 REACHABLE
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 STALE
+
+--- PC1 ---
+10.1.1.50 dev eth0  FAILED
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.1.1.50                        (incomplete)                              eth0
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+From 10.1.1.10 icmp_seq=1 Destination Host Unreachable
+From 10.1.1.10 icmp_seq=2 Destination Host Unreachable
+From 10.1.1.10 icmp_seq=3 Destination Host Unreachable
+
+--- 10.1.1.50 ping statistics ---
+5 packets transmitted, 0 received, +3 errors, 100% packet loss, time 4086ms
+pipe 4
+10.1.1.50 dev eth0  INCOMPLETE

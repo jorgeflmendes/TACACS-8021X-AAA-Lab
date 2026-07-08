@@ -1,0 +1,687 @@
+reading from file /tmp/radius_8021x.pcap, link-type EN10MB (Ethernet)
+2026-05-06 17:53:16.040143 IP (tos 0x0, ttl 255, id 11, offset 0, flags [none], proto UDP (17), length 273)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 245
+Access-Request (1), id: 0x01, Authenticator: 16accc50f483caa9381c4dea87b07cda
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 10, Value: ..
+0x0000:  0201 0008 0162 6f62
+Message-Authenticator Attribute (80), length: 18, Value: .>....R.JZ$.t..8
+0x0000:  103e cbd7 90e1 52ee 4a5a 24bc 741a ff38
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+2026-05-06 17:53:16.050863 IP (tos 0x0, ttl 64, id 8838, offset 0, flags [none], proto UDP (17), length 108)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 80
+Access-Challenge (11), id: 0x01, Authenticator: 82273c2fe69ebab22b63bba5f0f3ba0c
+Message-Authenticator Attribute (80), length: 18, Value:
+0x0000:  0043 e0f0 b4fd 85c3 56f5 236a 1c1c 708f
+EAP-Message Attribute (79), length: 24, Value: ..
+0x0000:  0102 0016 0410 101f da8e 41a3 df8d 5b2a
+0x0010:  c934 9115 6a71
+State Attribute (24), length: 18, Value: ..*K...w..-..[,.
+0x0000:  d385 2a4b d387 2e77 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.081876 IP (tos 0x0, ttl 255, id 12, offset 0, flags [none], proto UDP (17), length 289)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 261
+Access-Request (1), id: 0x02, Authenticator: 7d25edd00458ed4bbe51c5ccf4be3163
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 8, Value: ..
+0x0000:  0202 0006 0319
+Message-Authenticator Attribute (80), length: 18, Value: g..mq....$.A.&/.
+0x0000:  67e7 d86d 71e6 9996 a424 8241 df26 2fd7
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K...w..-..[,.
+0x0000:  d385 2a4b d387 2e77 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.085182 IP (tos 0x0, ttl 64, id 8846, offset 0, flags [none], proto UDP (17), length 98)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 70
+Access-Challenge (11), id: 0x02, Authenticator: 3afdd9170f18666ba554c0e0deb327c8
+Message-Authenticator Attribute (80), length: 18, Value: ....I.m.7{.8.1..
+0x0000:  e51c 9086 49c0 6d16 377b c638 0531 8c8b
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+EAP-Message Attribute (79), length: 8, Value: ..
+0x0000:  0103 0006 1920
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d286 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.125216 IP (tos 0x0, ttl 255, id 13, offset 0, flags [none], proto UDP (17), length 483)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 455
+Access-Request (1), id: 0x03, Authenticator: 5a3a1012a0362ce1422681c90bee5e3a
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 202, Value: ..
+0x0000:  0203 00c8 1980 0000 00be 1603 0100 b901
+0x0010:  0000 b503 0323 b372 4bda e507 28e0 1d96
+0x0020:  3c6a c1da 29d5 3e49 10c4 a7d3 135c 78c6
+0x0030:  8895 94b2 0700 0038 c02c c030 009f cca9
+0x0040:  cca8 ccaa c02b c02f 009e c024 c028 006b
+0x0050:  c023 c027 0067 c00a c014 0039 c009 c013
+0x0060:  0033 009d 009c 003d 003c 0035 002f 00ff
+0x0070:  0100 0054 000b 0004 0300 0102 000a 000c
+0x0080:  000a 001d 0017 001e 0019 0018 0016 0000
+0x0090:  0017 0000 000d 0030 002e 0403 0503 0603
+0x00a0:  0807 0808 0809 080a 080b 0804 0805 0806
+0x00b0:  0401 0501 0601 0303 0203 0301 0201 0302
+0x00c0:  0202 0402 0502 0602
+Message-Authenticator Attribute (80), length: 18, Value: .....G...;......
+0x0000:  b312 a81e ca47 9102 873b 9dd7 c2dc ed8f
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d286 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.129477 IP (tos 0x0, ttl 64, id 8854, offset 0, flags [none], proto UDP (17), length 1096)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 1068
+Access-Challenge (11), id: 0x03, Authenticator: 81808edb665821d270f465890a8b87df
+Message-Authenticator Attribute (80), length: 18, Value: GI..s}."..1....X
+0x0000:  4749 a1a7 737d 8122 88f4 31d4 cffc 0358
+EAP-Message Attribute (79), length: 255, Value: ......
+0x0000:  0104 03ec 19c0 0000 0489 1603 0300 3d02
+0x0010:  0000 3903 03e4 c342 31e5 6554 8de4 4cef
+0x0020:  8e48 d3a2 78e6 4c62 db7b 938a 9266 b2c9
+0x0030:  4952 99dd bc00 c030 0000 11ff 0100 0100
+0x0040:  000b 0004 0300 0102 0017 0000 1603 0302
+0x0050:  e70b 0002 e300 02e0 0002 dd30 8202 d930
+0x0060:  8201 c1a0 0302 0102 0214 3152 39e4 a198
+0x0070:  6d15 7052 7cd6 b08b a5bf 711b 94c6 300d
+0x0080:  0609 2a86 4886 f70d 0101 0b05 0030 1431
+0x0090:  1230 1006 0355 0403 0c09 6c6f 6361 6c68
+0x00a0:  6f73 7430 1e17 0d32 3630 3530 3631 3733
+0x00b0:  3331 385a 170d 3336 3035 3033 3137 3333
+0x00c0:  3138 5a30 1431 1230 1006 0355 0403 0c09
+0x00d0:  6c6f 6361 6c68 6f73 7430 8201 2230 0d06
+0x00e0:  092a 8648 86f7 0d01 0101 0500 0382 010f
+0x00f0:  0030 8201 0a02 8201 0100 c4fe 2d
+EAP-Message Attribute (79), length: 255, Value: X!.&..y.%._..X..y3...A.v].1.j....`.....D.J...."_.H..|.=.<.Pv.;.....K.=.`~..._..+.D..,..].........)..D....wU.^7.""S....Vb<.$.......{#...R.L......;....T..V#...E..=..s..0.=..Kn.g.I.........d...4B=.....X...w....Qf.... r[.G..?.a...T.o...K...E..md...fbM......
+0x0000:  5821 bc26 ab9d 79d0 25a9 5f93 8458 a208
+0x0010:  7933 80d4 cc41 9776 5d86 31d9 6af8 b3f4
+0x0020:  fa60 1a82 b504 1044 1c4a a2fe a3e2 225f
+0x0030:  8348 17fe 7c92 3dca 3c1c 5076 dd3b 9bfe
+0x0040:  87aa aa4b a13d 0c60 7ef5 1dd1 5ff3 172b
+0x0050:  1344 d81b 2ceb 965d 827f aad6 b0e5 b5d2
+0x0060:  c229 adf1 441c 09fe 1a77 5503 5e37 c522
+0x0070:  2253 0f1b e1d4 5662 3c99 24f3 c997 adcb
+0x0080:  e9e9 7b23 0efe e752 fa4c e819 fa87 d2af
+0x0090:  3bc3 cd04 0a54 eba2 5623 2ebc 0d45 f095
+0x00a0:  3dbb ed73 a7b9 30c8 3dee 0c4b 6eb6 6794
+0x00b0:  491f b3ce 92ad dbc9 e2e2 641d f5e7 3442
+0x00c0:  3d1f c1b2 d289 5802 1c01 77d8 06ec 9551
+0x00d0:  66cf 0dea 8820 725b 8847 f1ee 3ff4 61db
+0x00e0:  c4cc 54d9 6fb7 dd87 4bf9 2efd 4516 136d
+0x00f0:  640b c1d5 6662 4dc3 c916 b9bb c5
+EAP-Message Attribute (79), length: 255, Value: ...
+0x0000:  0203 0100 01a3 2330 2130 0906 0355 1d13
+0x0010:  0402 3000 3014 0603 551d 1104 0d30 0b82
+0x0020:  096c 6f63 616c 686f 7374 300d 0609 2a86
+0x0030:  4886 f70d 0101 0b05 0003 8201 0100 bed7
+0x0040:  9d7b 0ea5 1062 a99b 1e4d 5ebd 5fbc 8161
+0x0050:  2f80 85ee 0faa fda7 d70f e7b6 6b69 5833
+0x0060:  dd14 589f b408 3e15 fc3a 9800 07e2 b304
+0x0070:  1fa9 1727 b967 012a 9dc5 6b5e 8bda 4a7e
+0x0080:  7d77 714d 6cb1 8464 d43c 1d2b f93e 4402
+0x0090:  6472 c6c2 8220 1fd2 7d5d 8f99 c569 298d
+0x00a0:  e219 bcb3 0370 559d ee52 195a 79f1 2d6a
+0x00b0:  86aa ad44 d30d 63a8 8aaa 0756 9b15 921c
+0x00c0:  8975 4437 7d3e 3c65 212d 0dac 9223 1cdb
+0x00d0:  6f23 2aff 175e 8b7f 6ecf e8f0 9fcf b52d
+0x00e0:  b252 a50f fa9d 99fd 25a3 e322 29e8 19ec
+0x00f0:  3018 b831 909e 3eba 295f 7277 00
+EAP-Message Attribute (79), length: 247, Value: .O).K...V..........Y"7........!.....U.'....=.T...NK+.Q.+~...rm.:8....M.
+0x0000:  f04f 29fd 4bc2 c71e 56ab 0cc9 c6bb dade
+0x0010:  a3ec 8959 2237 ddd5 cf19 c70e c8cb 21e8
+0x0020:  d1b3 85a1 55fb 279d 03a2 ef3d b454 c3fc
+0x0030:  1a4e 4b2b a351 d22b 7ee9 8980 726d 883a
+0x0040:  3816 0303 014d 0c00 0149 0300 1741 04c1
+0x0050:  d577 3006 fd30 01fa 7254 4bd6 e0d4 c9df
+0x0060:  9284 5cd1 498a fd7d 9ec4 6503 fe9f f313
+0x0070:  98df 19e1 cae0 8c20 b45b d8ab 7fb8 8646
+0x0080:  034d 49da 68ae 0c51 8524 d2ea 5e81 3908
+0x0090:  0401 00ae 5a07 4211 f3eb b63e bf6c 14a6
+0x00a0:  acfd 1f4a 9ada 7655 2943 da56 3ce3 0358
+0x00b0:  da11 222f a120 3653 6f06 5017 9048 1c49
+0x00c0:  0783 52fb 3294 b2b7 0785 2dde d840 9c85
+0x00d0:  c3d4 68bb 34b0 d44a 8b8e ed99 8324 2956
+0x00e0:  a91d 8443 a77d 41a5 f0dd 0476 3934 0b22
+0x00f0:  e727 76c9 21
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d181 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.166259 IP (tos 0x0, ttl 255, id 14, offset 0, flags [none], proto UDP (17), length 289)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 261
+Access-Request (1), id: 0x04, Authenticator: 812ae3e2a384b8e28c72b4312a354430
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 8, Value: ..
+0x0000:  0204 0006 1900
+Message-Authenticator Attribute (80), length: 18, Value: 1|.lp....g..^...
+0x0000:  317c e86c 70e1 15cc d867 aadd 5efc fdff
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d181 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.166677 IP (tos 0x0, ttl 64, id 8862, offset 0, flags [none], proto UDP (17), length 259)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 231
+Access-Challenge (11), id: 0x04, Authenticator: f221ef99b9a1ab043cbcfbde46af6837
+Message-Authenticator Attribute (80), length: 18, Value: .9.{[.lV/..x....
+0x0000:  1539 aa7b 5b1b 6c56 2f05 c078 e69b fbef
+EAP-Message Attribute (79), length: 175, Value: ..
+0x0000:  0105 00ad 1900 75f9 05ac b1ea 6366 a603
+0x0010:  455c 94f8 ece8 8db7 296f 6a09 d5d4 db34
+0x0020:  b996 1be7 fe08 087e 3aa6 56e2 dfb3 3def
+0x0030:  4498 9e46 f3bf 083d f50d 3edd dc89 3f08
+0x0040:  54e9 3fde cb55 6231 a116 10fb 8950 df61
+0x0050:  f89c 65f7 87a8 7b00 c764 12cb 4845 5ecc
+0x0060:  4376 09cd ac59 cd30 3391 567a d4e0 3999
+0x0070:  eee9 3937 7417 beb2 bbb8 d040 8846 dbb5
+0x0080:  6ff0 0f44 8ac5 c7c0 03de 2ef0 8a04 81b5
+0x0090:  d467 e8f1 29f7 1003 e4e4 c42f 0d60 5c18
+0x00a0:  84a9 49b4 1603 0300 040e 0000 00
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d080 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.205927 IP (tos 0x0, ttl 255, id 15, offset 0, flags [none], proto UDP (17), length 419)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 391
+Access-Request (1), id: 0x05, Authenticator: ddf701cebc4d862648bfb84821231067
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 138, Value: ..
+0x0000:  0205 0088 1980 0000 007e 1603 0300 4610
+0x0010:  0000 4241 0457 6fb6 5486 1c9f e679 9b34
+0x0020:  cfca 9fca 9fc7 94be e528 2195 7b19 c1bb
+0x0030:  43be 66ed 8b86 72b3 45fa 4154 c84d d9cc
+0x0040:  bab2 c7b4 4d39 9c44 0d70 46b3 bced ac07
+0x0050:  a5c8 85ba f814 0303 0001 0116 0303 0028
+0x0060:  64a5 4e44 eec2 162f 4a34 ee95 8812 e5bf
+0x0070:  c6f5 43d1 ce15 75ec 130e dc2b 1b27 2f7a
+0x0080:  639a b454 9294 87e4
+Message-Authenticator Attribute (80), length: 18, Value: z.wa..u.V.x..}..
+0x0000:  7a04 7761 a4ec 75bc 5611 7817 157d e4d5
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d080 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.206594 IP (tos 0x0, ttl 64, id 8869, offset 0, flags [none], proto UDP (17), length 143)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 115
+Access-Challenge (11), id: 0x05, Authenticator: 950f4690004020fb10b4d8128d1fa6a6
+Message-Authenticator Attribute (80), length: 18, Value: ...8..t...X...V.
+0x0000:  bd02 a738 07ab 7484 b484 5896 9ebd 56dd
+EAP-Message Attribute (79), length: 59, Value: ..
+0x0000:  0106 0039 1900 1403 0300 0101 1603 0300
+0x0010:  2844 7a66 91e9 ff19 a828 fa93 308c 50b7
+0x0020:  625c 24aa 538d c7d8 0fb6 e9a7 9a7a faa9
+0x0030:  73c4 7a96 b264 9f66 61
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d783 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.221097 IP (tos 0x0, ttl 255, id 16, offset 0, flags [none], proto UDP (17), length 289)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 261
+Access-Request (1), id: 0x06, Authenticator: c556ef643e1b7d2e8284ddbdbc3d846b
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 8, Value: ..
+0x0000:  0206 0006 1900
+Message-Authenticator Attribute (80), length: 18, Value: `S..Z..{4oW....=
+0x0000:  6053 1694 5ad7 017b 346f 57ea dd9f ec3d
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d783 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.221435 IP (tos 0x0, ttl 64, id 8871, offset 0, flags [none], proto UDP (17), length 126)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 98
+Access-Challenge (11), id: 0x06, Authenticator: 168737409c30a31a8dcc396a67d736ac
+Message-Authenticator Attribute (80), length: 18, Value: ma.......6,.+.V.
+0x0000:  6d61 0e1f d1e4 93ce 8336 2cf0 2bd1 56d3
+EAP-Message Attribute (79), length: 42, Value: ..
+0x0000:  0107 0028 1900 1703 0300 1d44 7a66 91e9
+0x0010:  ff19 a9dd d082 5849 666e f33d 191f c55e
+0x0020:  87cf 8af2 2edc 1af8
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d682 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.236765 IP (tos 0x0, ttl 255, id 17, offset 0, flags [none], proto UDP (17), length 322)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 294
+Access-Request (1), id: 0x07, Authenticator: ba5fdca6da1798e87f91eb4fc9119712
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 41, Value: ..
+0x0000:  0207 0027 1900 1703 0300 1c64 a54e 44ee
+0x0010:  c216 3086 e884 9a36 5d99 630e f3a3 735c
+0x0020:  6015 e2d0 0524 12
+Message-Authenticator Attribute (80), length: 18, Value: 1wIH.z....:U..:k
+0x0000:  3177 4948 977a 1ac4 c1c4 3a55 0da5 3a6b
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d682 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.238455 IP (tos 0x0, ttl 64, id 8875, offset 0, flags [none], proto UDP (17), length 160)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 132
+Access-Challenge (11), id: 0x07, Authenticator: 4127798549ddb6d3c1e564da0b5fac12
+Message-Authenticator Attribute (80), length: 18, Value: Hu..j..e...V...{
+0x0000:  4875 08a1 6a17 1e65 f6b6 e556 8b05 017b
+EAP-Message Attribute (79), length: 76, Value: ..
+0x0000:  0108 004a 1900 1703 0300 3f44 7a66 91e9
+0x0010:  ff19 aa82 22b2 4fb0 5f3a 48f4 6864 c510
+0x0020:  e7bb b20f 80fe 1985 9612 f4fb 530e a638
+0x0030:  e11a b107 1b6f 6e78 72c6 42d0 a10f 4cde
+0x0040:  1c66 6d9c d3b0 62ca a883
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d58d 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.261131 IP (tos 0x0, ttl 255, id 18, offset 0, flags [none], proto UDP (17), length 376)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 348
+Access-Request (1), id: 0x08, Authenticator: 2a7c28d0778d28c11f21bf2b0313a1d6
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 95, Value: ..
+0x0000:  0208 005d 1900 1703 0300 5264 a54e 44ee
+0x0010:  c216 3114 f1cb e225 c904 3039 246f b202
+0x0020:  872f a4fa 135e 8e68 688c b38a b1c3 92c5
+0x0030:  328d a722 9531 c1f7 c68e 666c 4f0b 0220
+0x0040:  d19d 2064 7baf 8d87 e416 61a7 21ba d2e4
+0x0050:  18e8 698f 5da3 2d6b c60a 5fcc 0d
+Message-Authenticator Attribute (80), length: 18, Value: ..].'.].....\.~
+0x0000:  1492 5d84 2793 5dab a283 18d9 5cc0 7e00
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d58d 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.261766 IP (tos 0x0, ttl 64, id 8879, offset 0, flags [none], proto UDP (17), length 168)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 140
+Access-Challenge (11), id: 0x08, Authenticator: 24e879e4a4492bc6c8d08c2550b502c5
+Message-Authenticator Attribute (80), length: 18, Value: 3$.q..5..o.....R
+0x0000:  3324 da71 a404 3580 016f f01f f4f4 8852
+EAP-Message Attribute (79), length: 84, Value: ..
+0x0000:  0109 0052 1900 1703 0300 4744 7a66 91e9
+0x0010:  ff19 aba0 49c9 72ef ef6f 094a c8f7 b512
+0x0020:  c5bb 85e1 d13f 564c 5158 f6c3 05fb ccf0
+0x0030:  d3a9 3ca7 3323 192d 513d 6819 848d 5ba5
+0x0040:  744c a359 a6de 3792 c0fb a6d5 f15f 4fc8
+0x0050:  f45c
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d48c 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.275569 IP (tos 0x0, ttl 255, id 19, offset 0, flags [none], proto UDP (17), length 320)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 292
+Access-Request (1), id: 0x09, Authenticator: af6375558cebe57df4f16968ad432e4d
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 39, Value: ..
+0x0000:  0209 0025 1900 1703 0300 1a64 a54e 44ee
+0x0010:  c216 324b 61b1 28cb 6b23 70d9 d20f 5f03
+0x0020:  593e d12e 0d
+Message-Authenticator Attribute (80), length: 18, Value: .}:*2.$.....U.nD
+0x0000:  e77d 3a2a 32da 24c1 88aa c60a 55ea 6e44
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b d48c 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.276069 IP (tos 0x0, ttl 64, id 8882, offset 0, flags [none], proto UDP (17), length 132)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 104
+Access-Challenge (11), id: 0x09, Authenticator: f9f6e86a58bacc92a4144e043ad0582a
+Message-Authenticator Attribute (80), length: 18, Value:
+0x0000:  001b 9199 c99b 7887 70f6 327f 7534 5b67
+EAP-Message Attribute (79), length: 48, Value: ..
+0x0000:  010a 002e 1900 1703 0300 2344 7a66 91e9
+0x0010:  ff19 acbd 4042 6ba7 fa21 474b ded3 7eba
+0x0020:  c882 e126 fdfb b7fd 150a d589 83b6
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b db8f 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.298451 IP (tos 0x0, ttl 255, id 20, offset 0, flags [none], proto UDP (17), length 329)
+10.1.1.100.1645 > 10.1.1.50.1812: [udp sum ok] RADIUS, length: 301
+Access-Request (1), id: 0x0a, Authenticator: 3beca8ac2f64f2ecab2be280edcee24c
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62
+Service-Type Attribute (6), length: 6, Value: Framed
+0x0000:  0000 0002
+Vendor-Specific Attribute (26), length: 27, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 19, Value: service-type=Framed
+0x0000:  0000 0009 0115 7365 7276 6963 652d 7479
+0x0010:  7065 3d46 7261 6d65 64
+Framed-MTU Attribute (12), length: 6, Value: 1500
+0x0000:  0000 05dc
+Called-Station-Id Attribute (30), length: 19, Value: 0C-E7-67-8E-00-00
+0x0000:  3043 2d45 372d 3637 2d38 452d 3030 2d30
+0x0010:  30
+Calling-Station-Id Attribute (31), length: 19, Value: 02-42-6C-24-3A-00
+0x0000:  3032 2d34 322d 3643 2d32 342d 3341 2d30
+0x0010:  30
+EAP-Message Attribute (79), length: 48, Value: ..
+0x0000:  020a 002e 1900 1703 0300 2364 a54e 44ee
+0x0010:  c216 3352 3dc0 13d8 9cd4 c847 96fc 377b
+0x0020:  dabe 2ada 04be 61a0 f7bd 6ed2 0d4b
+Message-Authenticator Attribute (80), length: 18, Value: [h.=_`....."..M!
+0x0000:  5b68 1b3d 5f60 01ee f715 9522 dea1 4d21
+Unknown Attribute (102), length: 2, Value:
+Vendor-Specific Attribute (26), length: 49, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 41, Value: audit-session-id=0A0101640000000C000F8629
+0x0000:  0000 0009 012b 6175 6469 742d 7365 7373
+0x0010:  696f 6e2d 6964 3d30 4130 3130 3136 3430
+0x0020:  3030 3030 3030 4330 3030 4638 3632 39
+Vendor-Specific Attribute (26), length: 20, Value: Vendor: Cisco (9)
+Vendor Attribute: 1, Length: 12, Value: method=dot1x
+0x0000:  0000 0009 010e 6d65 7468 6f64 3d64 6f74
+0x0010:  3178
+Framed-IP-Address Attribute (8), length: 6, Value: 10.1.1.20
+0x0000:  0a01 0114
+NAS-IP-Address Attribute (4), length: 6, Value: 10.1.1.100
+0x0000:  0a01 0164
+NAS-Port-Id Attribute (87), length: 20, Value: GigabitEthernet0/0
+0x0000:  4769 6761 6269 7445 7468 6572 6e65 7430
+0x0010:  2f30
+NAS-Port-Type Attribute (61), length: 6, Value: Ethernet
+0x0000:  0000 000f
+NAS-Port Attribute (5), length: 6, Value: 50000
+0x0000:  0000 c350
+State Attribute (24), length: 18, Value: ..*K..3w..-..[,.
+0x0000:  d385 2a4b db8f 3377 d0f6 2db2 1e5b 2cfe
+2026-05-06 17:53:16.300615 IP (tos 0x0, ttl 64, id 8883, offset 0, flags [none], proto UDP (17), length 193)
+10.1.1.50.1812 > 10.1.1.100.1645: [udp sum ok] RADIUS, length: 165
+Access-Accept (2), id: 0x0a, Authenticator: 7f54f90470913616402eb9b83ff3ef54
+Message-Authenticator Attribute (80), length: 18, Value: ...R>..Ob...T..7
+0x0000:  9cf2 d252 3ea3 ca4f 62fd 9e8f 54e0 8c37
+Vendor-Specific Attribute (26), length: 58, Value: Vendor: Microsoft (311)
+Vendor Attribute: 17, Length: 50, Value: .B.6..6b.{U./.Q...<t. .^.T........P.O{ycD.G..{.g..
+0x0000:  0000 0137 1134 8342 ab36 a2e9 3662 9d7b
+0x0010:  558d 2fc4 51c1 ac18 3c74 c320 a45e 1554
+0x0020:  06d1 ec95 e003 a00f 500b 4f7b 7963 4499
+0x0030:  47dd 9d7b d267 dd92
+Vendor-Specific Attribute (26), length: 58, Value: Vendor: Microsoft (311)
+Vendor Attribute: 16, Length: 50, Value: ..E.....Y..z`.?3....Qp.0.kQ$......t...5'3Q..".>...
+0x0000:  0000 0137 1034 89d3 4512 a6cd cc1c 5981
+0x0010:  867a 608a 3f33 16fa 1d08 5170 fa30 a86b
+0x0020:  5124 9baf 0700 1404 74e2 098d 3527 3351
+0x0030:  fa81 22b6 3ee0 c3e5
+EAP-Message Attribute (79), length: 6, Value: ..
+0x0000:  030a 0004
+User-Name Attribute (1), length: 5, Value: bob
+0x0000:  626f 62

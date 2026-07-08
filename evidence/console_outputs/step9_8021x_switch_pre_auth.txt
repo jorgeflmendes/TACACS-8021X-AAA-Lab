@@ -1,0 +1,241 @@
+CONFIGURA??O 802.1X NO SWITCH E TESTES ANTES DA AUTENTICA??O
+
+Servidor RADIUS
+22: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:76:d2:35:00 brd ff:ff:ff:ff:ff:ff
+inet 10.1.1.50/24 scope global eth0
+valid_lft forever preferred_lft forever
+default via 10.1.1.100 dev eth0
+10.1.1.0/24 dev eth0 proto kernel scope link src 10.1.1.50
+UNCONN    0         0                127.0.0.1:18120            0.0.0.0:*        users:(("freeradius",pid=305,fd=8))
+UNCONN    0         0                  0.0.0.0:1812             0.0.0.0:*        users:(("freeradius",pid=305,fd=9))
+UNCONN    0         0                  0.0.0.0:1813             0.0.0.0:*        users:(("freeradius",pid=305,fd=10))
+UNCONN    0         0                     [::]:1812                [::]:*        users:(("freeradius",pid=305,fd=11))
+UNCONN    0         0                     [::]:1813                [::]:*        users:(("freeradius",pid=305,fd=12))
+}
+listen {
+type = "acct"
+ipv6addr = ::
+port = 0
+limit {
+max_connections = 16
+lifetime = 0
+idle_timeout = 30
+}
+}
+Listening on auth address 127.0.0.1 port 18120 bound to server inner-tunnel
+Listening on auth address * port 1812 bound to server default
+Listening on acct address * port 1813 bound to server default
+Listening on auth address :: port 1812 bound to server default
+Listening on acct address :: port 1813 bound to server default
+Listening on proxy address * port 47639
+Listening on proxy address :: port 59091
+Ready to process requests
+Thread 1 waiting to be assigned a request
+
+Switch IOSvL2
+
+**************************************************************************
+
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+
+* of the IOSv Software or Documentation to any third party for any       *
+
+* purposes is expressly prohibited except as otherwise authorized by     *
+
+* Cisco in writing.                                                      *
+
+**************************************************************************
+
+Switch>
+
+Switch>no
+
+% Incomplete command.
+
+Switch>
+
+Switch>enable
+
+Switch#
+
+Switch#configure terminal
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#
+
+Switch(config)#hostname SW-8021X
+
+SW-8021X(config)#
+
+SW-8021X(config)#no ip domain-lookup
+
+SW-8021X(config)#
+
+SW-8021X(config)#aaa new-model
+
+SW-8021X(config)#
+
+SW-8021X(config)#radius server AAAServer
+
+SW-8021X(config-radius-server)#
+
+SW-8021X(config-radius-server)#address ipv4 10.1.1.50 auth-port 1812 acct-por$4 10.1.1.50 auth-port 1812 acct-port          1813
+
+SW-8021X(config-radius-server)#
+
+SW-8021X(config-radius-server)#key gns3
+
+SW-8021X(config-radius-server)#
+
+SW-8021X(config-radius-server)#exit
+
+SW-8021X(config)#
+
+SW-8021X(config)#aaa authentication dot1x default group radius
+
+SW-8021X(config)#
+
+SW-8021X(config)#dot1x system-auth-control
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/0
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#switchport mode access
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control auto
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#dot1x pae authenticator
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#exit
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface GigabitEthernet0/2
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#switchport mode access
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#authentication port-control auto
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#dot1x pae authenticator
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#exit
+
+SW-8021X(config)#
+
+SW-8021X(config)#interface Vlan1
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#ip address 10.1.1.100 255.255.255.0
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#no shutdown
+
+SW-8021X(config-if)#
+
+SW-8021X(config-if)#end
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#
+
+*May  6 17:51:44.710: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+
+*May  6 17:51:45.293: %SYS-5-CONFIG_I: Configured from console by consoleshow ip interface brief
+
+Interface              IP-Address      OK? Method Status                Protocol
+
+GigabitEthernet0/0     unassigned      YES unset  up                    up
+
+GigabitEthernet0/1     unassigned      YES unset  up                    up
+
+GigabitEthernet0/2     unassigned      YES unset  up                    up
+
+GigabitEthernet0/3     unassigned      YES unset  down                  down
+
+GigabitEthernet1/0     unassigned      YES unset  down                  down
+
+GigabitEthernet1/1     unassigned      YES unset  down                  down
+
+GigabitEthernet1/2     unassigned      YES unset  down                  down
+
+GigabitEthernet1/3     unassigned      YES unset  down                  down
+
+GigabitEthernet2/0     unassigned      YES unset  down                  down
+
+GigabitEthernet2/1     unassigned      YES unset  down                  down
+
+GigabitEthernet2/2     unassigned      YES unset  down                  down
+
+GigabitEthernet2/3     unassigned      YES unset  down                  down
+
+GigabitEthernet3/0     unassigned      YES unset  down                  down
+
+GigabitEthernet3/1     unassigned      YES unset  down                  down
+
+GigabitEthernet3/2     unassigned      YES unset  down                  down
+
+GigabitEthernet3/3     unassigned      YES unset  down                  down
+
+Vlan1                  10.1.1.100      YES manual up                    up
+
+SW-8021X#
+
+SW-8021X#show running-config | section aaa|radius|dot1x|interface GigabitEthe$g-config | section aaa|radius|dot1x|interface GigabitEther         net0/0|in section aaa|radius|dot1x|interface GigabitEthernet0/0|int         erface Giaa|radius|dot1x|interface GigabitEthernet0/0|interface Gig         abitEtherdot1x|interface GigabitEthernet0/0|interface GigabitEthern         et0/2|intrface GigabitEthernet0/0|interface GigabitEthernet0/2|
+
+*May  6 17:51:46.797: %LINK-3-UPDOWN: Interface
+
+Testes antes da autentica??o
+--- PC1 ---
+$ ip addr; ip route; ping -c 3 -W 1 10.1.1.50
+20: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:be:37:de:00 brd ff:ff:ff:ff:ff:ff
+inet 10.1.1.10/24 scope global eth0
+valid_lft forever preferred_lft forever
+default via 10.1.1.100 dev eth0
+10.1.1.0/24 dev eth0 proto kernel scope link src 10.1.1.10
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2042ms
+
+--- WPASupplicant ---
+$ ip addr; ip route; ping -c 3 -W 1 10.1.1.50
+21: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+link/ether 02:42:6c:24:3a:00 brd ff:ff:ff:ff:ff:ff
+inet 10.1.1.20/24 scope global eth0
+valid_lft forever preferred_lft forever
+default via 10.1.1.100 dev eth0
+10.1.1.0/24 dev eth0 proto kernel scope link src 10.1.1.20
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2031ms

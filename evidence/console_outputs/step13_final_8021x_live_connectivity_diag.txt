@@ -1,0 +1,184 @@
+=== Switch ARP/MAC/pings ===
+
+Domain:  DATA
+
+Oper host mode:  single-host
+
+Oper control dir:  both
+
+Session timeout:  N/A
+
+Common Session ID:  0A0101640000000E01557506
+
+Acct Session ID:  Unknown
+
+Handle:  0xE7000002
+
+Current Policy:  POLICY_Gi0/0
+
+Local Policies:
+
+Service Template: DEFAULT_LINKSEC_POLICY_SHOULD_SECURE (priority 150)
+
+Security Policy:  Should Secure
+
+Security Status:  Link Unsecure
+
+Server Policies:
+
+Method status list:
+
+Method           State
+
+dot1x            Authc Success
+
+SW-8021X#
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/2 details
+
+No sessions match supplied criteria.
+
+SW-8021X#
+
+SW-8021X#enable
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/0 details
+
+Interface:  GigabitEthernet0/0
+
+MAC Address:  0242.6c24.3a00
+
+IPv6 Address:  Unknown
+
+IPv4 Address:  10.1.1.20
+
+User-Name:  bob
+
+Status:  Authorized
+
+Domain:  DATA
+
+Oper host mode:  single-host
+
+Oper control dir:  both
+
+Session timeout:  N/A
+
+Common Session ID:  0A0101640000000E01557506
+
+Acct Session ID:  Unknown
+
+Handle:  0xE7000002
+
+Current Policy:  POLICY_Gi0/0
+
+Local Policies:
+
+Service Template: DEFAULT_LINKSEC_POLICY_SHOULD_SECURE (priority 150)
+
+Security Policy:  Should Secure
+
+Security Status:  Link Unsecure
+
+Server Policies:
+
+Method status list:
+
+Method           State
+
+dot1x            Authc Success
+
+SW-8021X#
+
+SW-8021X#show mac address-table dynamic
+
+Mac Address Table
+
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+
+----    -----------       --------    -----
+
+SW-8021X#
+
+SW-8021X#show arp
+
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+
+Internet  10.1.1.10               0   0242.be37.de00  ARPA   Vlan1
+
+Internet  10.1.1.20               0   0242.6c24.3a00  ARPA   Vlan1
+
+Internet  10.1.1.50               0   0242.76d2.3500  ARPA   Vlan1
+
+Internet  10.1.1.100              -   0ce7.678e.8001  ARPA   Vlan1
+
+SW-8021X#
+
+SW-8021X#ping 10.1.1.50 repeat 3
+
+Type escape sequence to abort.
+
+Sending 3, 100-byte ICMP Echos to 10.1.1.50, timeout is 2 seconds:
+
+!!!
+
+Success rate is 100 percent (3/3), round-trip min/avg/max = 4/10/22 ms
+
+SW-8021X#ping 10.1.1.20 repeat 3
+
+Type escape
+
+=== WPASupplicant neigh + ping longo ===
+
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 DELAY
+10.1.1.50 dev eth0  FAILED
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+64 bytes from 10.1.1.50: icmp_seq=1 ttl=64 time=21.5 ms
+64 bytes from 10.1.1.50: icmp_seq=2 ttl=64 time=14.7 ms
+64 bytes from 10.1.1.50: icmp_seq=3 ttl=64 time=4.21 ms
+64 bytes from 10.1.1.50: icmp_seq=4 ttl=64 time=12.1 ms
+64 bytes from 10.1.1.50: icmp_seq=5 ttl=64 time=6.29 ms
+64 bytes from 10.1.1.50: icmp_seq=6 ttl=64 time=3.43 ms
+64 bytes from 10.1.1.50: icmp_seq=7 ttl=64 time=6.48 ms
+64 bytes from 10.1.1.50: icmp_seq=8 ttl=64 time=4.51 ms
+
+--- 10.1.1.50 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 7012ms
+rtt min/avg/max/mdev = 3.430/9.161/21.504/5.986 ms
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 REACHABLE
+10.1.1.50 dev eth0 lladdr 02:42:76:d2:35:00 REACHABLE
+
+=== RadiusServer neigh para supplicant ===
+
+10.1.1.20 dev eth0 lladdr 02:42:6c:24:3a:00 REACHABLE
+10.1.1.10 dev eth0 lladdr 02:42:be:37:de:00 STALE
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 REACHABLE
+PING 10.1.1.20 (10.1.1.20) 56(84) bytes of data.
+64 bytes from 10.1.1.20: icmp_seq=1 ttl=64 time=10.1 ms
+64 bytes from 10.1.1.20: icmp_seq=2 ttl=64 time=13.9 ms
+64 bytes from 10.1.1.20: icmp_seq=3 ttl=64 time=14.5 ms
+
+--- 10.1.1.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 10.061/12.822/14.538/1.971 ms
+10.1.1.20 dev eth0 lladdr 02:42:6c:24:3a:00 REACHABLE
+10.1.1.10 dev eth0 lladdr 02:42:be:37:de:00 STALE
+10.1.1.100 dev eth0 lladdr 0c:e7:67:8e:80:01 REACHABLE
+
+=== PC1 ping bloqueado ===
+
+10.1.1.50 dev eth0  FAILED
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2057ms
+
+10.1.1.50 dev eth0  INCOMPLETE

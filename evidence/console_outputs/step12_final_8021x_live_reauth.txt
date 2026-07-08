@@ -1,0 +1,173 @@
+=== Relan?amento wpa_supplicant ===
+
+EAP: Received EAP-Request id=9 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=82) - Flags 0x00
+EAP-PEAP: received 76 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=47): 1a 03 08 00 2e 53 3d 43 33 44 45 36 46 46 35 38 38 35 38 39 35 33 32 32 44 44 31 46 46 37 35 31 36 36 34 34 43 35 34 38 45 33 35 41 37 46 36
+EAP-PEAP: received Phase 2: code=1 identifier=9 length=51
+EAP-PEAP: Phase 2 Request: type=26
+EAP-MSCHAPV2: RX identifier 9 mschapv2_id 8
+EAP-MSCHAPV2: Received success
+EAP-MSCHAPV2: Success message - hexdump_ascii(len=0):
+EAP-MSCHAPV2: Authentication succeeded
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=6): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 31 bytes left to be sent out (of total 31 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x559836a49de0
+EAP: Session-Id - hexdump(len=65): 19 3d a8 dc dc e7 b7 c7 cb 92 b2 80 29 72 7b 92 f9 4e 30 ce 68 70 76 2b 96 a4 b1 bb 3b 2d e1 6e b7 61 3b ba a6 b2 a9 40 15 e2 d1 aa d5 6a 1d 73 04 3f 80 7d 88 a6 98 f1 c8 47 6a 6a 4a ea e4 2b 2c
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=41): 02 00 00 25 02 09 00 25 19 00 17 03 03 00 1a d1 65 5d c7 b3 c7 56 ce 86 42 c0 68 64 8c 2d ca df a6 25 cd ce 27 1f 99 c7 f4
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=50
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=50): 03 00 00 2e 01 0a 00 2e 19 00 17 03 03 00 23 44 a3 ac cb 38 59 7b ba c6 a4 be 79 e5 6c 9b 22 d0 98 b3 c1 69 a9 09 d2 9f 55 67 97 5d 78 a2 aa 9a 69 47
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=10 method=25 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=46) - Flags 0x00
+EAP-PEAP: received 40 bytes encrypted data for Phase 2
+OpenSSL: RX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=11): 01 0a 00 0b 21 80 03 00 02 00 01
+EAP-PEAP: received Phase 2: code=1 identifier=10 length=11
+EAP-PEAP: Phase 2 Request: type=33
+EAP-TLV: Received TLVs - hexdump(len=6): 80 03 00 02 00 01
+EAP-TLV: Result TLV - hexdump(len=2): 00 01
+EAP-TLV: TLV Result - Success - EAP-TLV/Phase2 Completed
+EAP-PEAP: Encrypting Phase 2 data - hexdump(len=11): [REMOVED]
+OpenSSL: TX ver=0x0 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): [REMOVED]
+SSL: 40 bytes left to be sent out (of total 40 bytes)
+EAP: method process -> ignore=FALSE methodState=DONE decision=UNCOND_SUCC eapRespData=0x559836a48250
+EAP: Session-Id - hexdump(len=65): 19 3d a8 dc dc e7 b7 c7 cb 92 b2 80 29 72 7b 92 f9 4e 30 ce 68 70 76 2b 96 a4 b1 bb 3b 2d e1 6e b7 61 3b ba a6 b2 a9 40 15 e2 d1 aa d5 6a 1d 73 04 3f 80 7d 88 a6 98 f1 c8 47 6a 6a 4a ea e4 2b 2c
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+TX EAPOL: dst=01:80:c2:00:00:03
+TX EAPOL - hexdump(len=50): 02 00 00 2e 02 0a 00 2e 19 00 17 03 03 00 23 d1 65 5d c7 b3 c7 56 cf df bf 27 d2 7b 99 25 12 94 8c 59 b0 e1 88 5c 12 55 57 dd af 7f ef 8f a4 d8 3f 78
+EAPOL: SUPP_BE entering state RECEIVE
+l2_packet_receive: src=0c:e7:67:8e:00:00 len=46
+eth0: RX EAPOL from 0c:e7:67:8e:00:00
+RX EAPOL - hexdump(len=46): 03 00 00 04 03 0a 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Success
+EAP: Status notification: completion (param=success)
+EAP: EAP entering state SUCCESS
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+EAPOL: IEEE 802.1X for plaintext connection; no EAPOL-Key frames required
+eth0: WPA: EAPOL processing complete
+eth0: Cancelling authentication timeout
+eth0: State: ASSOCIATED -> COMPLETED
+eth0: CTRL-EVENT-CONNECTED - Connection to 01:80:c2:00:00:03 completed [id=0 id_str=]
+EAPOL: SUPP_PAE entering state AUTHENTICATED
+EAPOL: Supplicant port status: Authorized
+EAPOL: SUPP_BE entering state RECEIVE
+EAPOL: SUPP_BE entering state SUCCESS
+EAPOL: SUPP_BE entering state IDLE
+EAPOL authentication completed - result=SUCCESS
+
+=== Switch 802.1X ap?s relan?amento ===
+
+t0/2
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+authentication port-control auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#enable
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#show authentication sessions
+
+Interface    MAC Address    Method  Domain  Status Fg Session ID
+
+Gi0/0        0242.6c24.3a00 dot1x   DATA    Auth      0A0101640000000E01557506
+
+Session count = 1
+
+Key to Session Events Blocked Status Flags:
+
+A - Applying Policy (multi-line status for details)
+
+D - Awaiting Deletion
+
+F - Final Removal in progress
+
+I - Awaiting IIF ID allocation
+
+N - Waiting for AAA to come up
+
+P - Pushed Session
+
+R - Removing User Profile (multi-line status for details)
+
+U - Applying User Profile (multi-line status for details)
+
+X - Unknown Blocker
+
+SW-8021X#
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/0 details
+
+Interface:  GigabitEthernet0/0
+
+MAC Address:  0242.6c24.3a00
+
+IPv6 Address:  Unknown
+
+IPv4 Address:  10.1.1.20
+
+User-Name:  bob
+
+Status:  Authorized
+
+=== WPASupplicant -> RadiusServer ===
+
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2040ms
+
+=== PC1 -> RadiusServer ===
+
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2033ms
+
+=== RADIUS Access-Accept recente ===
+
+bash: EAP-Message: command not found
+bash: User-Name: command not found
+bash: bob: command not found
+bash: Ready || true: command not found

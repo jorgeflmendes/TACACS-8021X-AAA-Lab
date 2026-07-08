@@ -1,0 +1,181 @@
+=== Containers AAA activos ===
+GNS3.RadiusServer.343cc8e4-3f81-4313-87d4-3490b6c964b4
+GNS3.WPASupplicant.343cc8e4-3f81-4313-87d4-3490b6c964b4
+GNS3.PC1.343cc8e4-3f81-4313-87d4-3490b6c964b4
+GNS3.TACACS-Server.343cc8e4-3f81-4313-87d4-3490b6c964b4
+GNS3.TelnetClient.343cc8e4-3f81-4313-87d4-3490b6c964b4
+
+=== TACACS+ servidor ===
+LISTEN   0        50               0.0.0.0:49            0.0.0.0:*      users:(("python3",pid=771,fd=3))
+key = "saarKey"
+
+user = gns3 {
+default service = permit
+login = cleartext "gns3"
+service = exec {
+priv-lvl = 15
+}
+}
+
+user = readonly {
+login = des "Saqt79poSHk26"
+service = exec {
+priv-lvl = 1
+}
+cmd = show {
+permit .*
+}
+cmd = exit {
+permit .*
+}
+default command = deny
+}
+
+=== TACACS+ login gns3 ===
+Trying 10.0.1.254...
+Connected to 10.0.1.254.
+Escape character is '^]'.
+Username:gns3
+
+Password:gns3
+
+OK
+
+authorized
+
+R1#show privilege
+
+Current privilege level is 15
+
+R1#exit
+
+Connection closed by foreign host.
+
+=== TACACS+ login readonly ===
+Trying 10.0.1.254...
+Connected to 10.0.1.254.
+Escape character is '^]'.
+Username:readonly
+
+Password:readonlypass
+
+OK
+
+authorized
+
+R1>show privilege
+
+Current privilege level is 1
+
+R1>configure terminal
+
+^
+
+% Invalid input detected at '^' marker.
+
+R1>exit
+
+Connection closed by foreign host.
+
+=== Switch 802.1X estado ===
+rnet0/2
+
+Building configuration...
+
+Current configuration : 154 bytes
+
+!
+
+interface GigabitEthernet0/2
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+authentication port-control auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#enable
+
+SW-8021X#
+
+SW-8021X#terminal length 0
+
+SW-8021X#
+
+SW-8021X#show authentication sessions
+
+No sessions currently exist
+
+SW-8021X#
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/0 details
+
+No sessions match supplied criteria.
+
+SW-8021X#
+
+SW-8021X#show authentication sessions interface GigabitEthernet0/2 details
+
+No sessions match supplied criteria.
+
+SW-8021X#
+
+SW-8021X#show running-config interface GigabitEthernet0/0
+
+Building configuration...
+
+Current configuration : 154 bytes
+
+!
+
+interface GigabitEthernet0/0
+
+switchport mode access
+
+media-type rj45
+
+negotiation auto
+
+authentication port-control auto
+
+dot1x pae authenticator
+
+end
+
+SW-8021X#
+
+SW-8021X#show running-config interface GigabitEthernet0/2
+
+Building configuration...
+
+Current configuration : 154 bytes
+
+!
+
+interface GigabitEtherne
+
+=== WPASupplicant -> RadiusServer ===
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2026ms
+
+=== PC1 -> RadiusServer ===
+PING 10.1.1.50 (10.1.1.50) 56(84) bytes of data.
+
+--- 10.1.1.50 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2025ms
+
+=== RADIUS log final ===
+bash: bob: command not found
+bash: Ready || true: command not found
+bash: EAP-Message: command not found
+bash: User-Name: command not found
