@@ -1,12 +1,12 @@
 # TACACS+ and 802.1X AAA Lab
 
-A reproducible GNS3 AAA lab covering Cisco local AAA, TACACS+ authentication, command authorization, accounting, RADIUS-backed 802.1X, EAPOL, and PEAP/MSCHAPv2.
+> A reproducible GNS3 AAA lab covering Cisco local AAA, TACACS+ authentication, command authorization, accounting, RADIUS-backed 802.1X, EAPOL, and PEAP/MSCHAPv2.
 
 [![GNS3](https://img.shields.io/badge/GNS3-lab-orange)](https://www.gns3.com/)
 [![Academic](https://img.shields.io/badge/Academic-SAAR%202025%2F2026-blue)](#academic-context)
 
-[!WARNING]
-This repository documents controlled academic network-security lab work. Run the commands and scenarios only in isolated environments where you have authorization. Licensed appliance images, course handouts, raw packet captures, and local lab state are intentionally excluded.
+> [!WARNING]
+> This repository documents controlled academic network-security lab work. Run the commands and scenarios only in isolated environments where you have authorization. Licensed appliance images, course handouts, raw packet captures, and local lab state are intentionally excluded.
 
 ## Overview
 
