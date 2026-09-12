@@ -4,7 +4,7 @@ Connected to 10.0.1.254.
 Escape character is '^]'.
 Username:gns3
 
-Password:gns3
+Password:<REDACTED-LAB-PASSWORD>
 
 OK
 
@@ -30,7 +30,7 @@ Connected to 10.0.1.254.
 Escape character is '^]'.
 Username:readonly
 
-Password:gns3
+Password:<REDACTED-LAB-PASSWORD>
 
 OK
 
@@ -57,14 +57,14 @@ key = "gns3"
 
 user = gns3 {
 default service = permit
-login = cleartext "gns3"
+login = cleartext "<REDACTED-LAB-PASSWORD>"
 service = exec {
 priv-lvl = 15
 }
 }
 
 user = readonly {
-login = cleartext "gns3"
+login = cleartext "<REDACTED-LAB-PASSWORD>"
 service = exec {
 priv-lvl = 1
 }

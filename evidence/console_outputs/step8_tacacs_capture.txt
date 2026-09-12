@@ -7,7 +7,7 @@ Connected to 10.0.1.254.
 Escape character is '^]'.
 Username:gns3
 
-Password:gns3
+Password:<REDACTED-LAB-PASSWORD>
 
 OK
 

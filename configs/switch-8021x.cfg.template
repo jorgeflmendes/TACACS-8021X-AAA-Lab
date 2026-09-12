@@ -1,0 +1,29 @@
+hostname SW-8021X
+no ip domain-lookup
+
+aaa new-model
+radius server AAAServer
+ address ipv4 10.1.1.50 auth-port 1812 acct-port 1813
+ key {{RADIUS_SECRET}}
+
+aaa authentication dot1x default group radius
+aaa authorization network default group radius
+dot1x system-auth-control
+
+interface GigabitEthernet0/0
+ switchport mode access
+ spanning-tree portfast
+ authentication port-control auto
+ dot1x pae authenticator
+
+interface GigabitEthernet0/2
+ switchport mode access
+ spanning-tree portfast
+ authentication port-control auto
+ dot1x pae authenticator
+
+interface Vlan1
+ ip address 10.1.1.100 255.255.255.0
+ no shutdown
+
+end

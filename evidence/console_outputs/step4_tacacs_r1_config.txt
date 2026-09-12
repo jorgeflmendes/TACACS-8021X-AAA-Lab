@@ -179,8 +179,8 @@ R1(config-server-tacacs)#
 address ipv4 10.0.0.1
 
 R1(config-server-tacacs)#
-### COMMAND: key gns3
-key gns3
+### COMMAND: key <REDACTED-SHARED-SECRET>
+key <REDACTED-SHARED-SECRET>
 
 R1(config-server-tacacs)#
 ### COMMAND: exit

@@ -89,7 +89,7 @@ SW-8021X(config-radius-server)#address ipv4 10.1.1.50 auth-port 1812 acct-por
 
 SW-8021X(config-radius-server)#
 
-SW-8021X(config-radius-server)#key gns3
+SW-8021X(config-radius-server)#key <REDACTED-SHARED-SECRET>
 
 SW-8021X(config-radius-server)#
 

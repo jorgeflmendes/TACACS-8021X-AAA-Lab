@@ -1,25 +1,38 @@
 #!/bin/sh
 set -eu
 
-# Lightweight TACACS+ and RADIUS environment setup script
-# This script configures a basic TACACS+ and FreeRADIUS server for GNS3 lab environments.
-# It initializes the local configuration files, overrides the default EAP type to PEAP,
-# and starts both daemons in the background for testing.
+: "${TACACS_KEY:?Set TACACS_KEY to a TACACS+ shared secret}"
+: "${RADIUS_SECRET:?Set RADIUS_SECRET to a RADIUS shared secret}"
+: "${TACACS_ADMIN_PASSWORD:?Set TACACS_ADMIN_PASSWORD for the administrator account}"
+: "${TACACS_READONLY_PASSWORD:?Set TACACS_READONLY_PASSWORD for the read-only account}"
+: "${RADIUS_USER_PASSWORD:?Set RADIUS_USER_PASSWORD for the 802.1X accounts}"
+
+# Configure TACACS+ and RADIUS for the GNS3 topology.
+
+if [ -n "${NODE_IP:-}" ]; then
+    : "${NODE_INTERFACE:=eth0}"
+    ip address replace "$NODE_IP" dev "$NODE_INTERFACE"
+    ip link set "$NODE_INTERFACE" up
+fi
+
+if [ -n "${NODE_GATEWAY:-}" ]; then
+    ip route replace default via "$NODE_GATEWAY"
+fi
 
 echo "Configuring TACACS+ settings..."
-cat >/etc/tacacs+/tac_plus.conf <<'EOF'
-key = "gns3"
+cat >/etc/tacacs+/tac_plus.conf <<EOF
+key = "$TACACS_KEY"
 
 user = gns3 {
     default service = permit
-    login = cleartext "gns3"
+    login = cleartext "$TACACS_ADMIN_PASSWORD"
     service = exec {
         priv-lvl = 15
     }
 }
 
 user = readonly {
-    login = cleartext "readonlypass"
+    login = cleartext "$TACACS_READONLY_PASSWORD"
     service = exec {
         priv-lvl = 1
     }
@@ -34,24 +47,24 @@ user = readonly {
 EOF
 
 echo "Configuring RADIUS clients..."
-cat >/etc/freeradius/3.0/clients.conf <<'EOF'
+cat >/etc/freeradius/3.0/clients.conf <<EOF
 client switch {
     ipaddr = 10.1.1.100
-    secret = gns3
+    secret = $RADIUS_SECRET
 }
 
 client router {
     ipaddr = 10.0.0.254
-    secret = gns3
+    secret = $RADIUS_SECRET
 }
 EOF
 
 echo "Configuring RADIUS users..."
-cat >/etc/freeradius/3.0/users <<'EOF'
-bob Cleartext-Password := "gns3"
+cat >/etc/freeradius/3.0/users <<EOF
+bob Cleartext-Password := "$RADIUS_USER_PASSWORD"
     Service-Type = Framed-User
 
-alice Cleartext-Password := "gns3"
+alice Cleartext-Password := "$RADIUS_USER_PASSWORD"
     Service-Type = Framed-User
 EOF
 
@@ -64,7 +77,8 @@ chown -R freerad:freerad /var/run/freeradius /var/log/freeradius || true
 mkdir -p /var/log/tacacs+
 
 echo "Starting services..."
-python3 /usr/local/bin/tac_plus_lite.py --key gns3 --acct /var/log/tac_plus.acct >/var/log/tacacs+/tac_plus_lite.log 2>&1 &
+TACACS_GNS3_PASSWORD="$TACACS_ADMIN_PASSWORD" TACACS_READONLY_PASSWORD="$TACACS_READONLY_PASSWORD" \
+python3 /usr/local/bin/tac_plus_lite.py --key "$TACACS_KEY" --acct /var/log/tac_plus.acct >/var/log/tacacs+/tac_plus_lite.log 2>&1 &
 freeradius -fxx -l /var/log/freeradius/radius.log &
 
 echo "Services started. Tailing logs..."

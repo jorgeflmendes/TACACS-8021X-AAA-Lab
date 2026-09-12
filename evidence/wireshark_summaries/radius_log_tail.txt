@@ -26,8 +26,8 @@
 (8)   Service-Type = Framed-User
 (8)   MS-MPPE-Encryption-Policy = Encryption-Allowed
 (8)   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
-(8)   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
-(8)   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8)   MS-MPPE-Send-Key = <REDACTED-DERIVED-KEY>
+(8)   MS-MPPE-Recv-Key = <REDACTED-DERIVED-KEY>
 (8)   EAP-Message = 0x03090004
 (8)   Message-Authenticator = 0x00000000000000000000000000000000
 (8)   User-Name = "bob"
@@ -35,8 +35,8 @@
 (8) eap_peap:   Service-Type = Framed-User
 (8) eap_peap:   MS-MPPE-Encryption-Policy = Encryption-Allowed
 (8) eap_peap:   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
-(8) eap_peap:   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
-(8) eap_peap:   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8) eap_peap:   MS-MPPE-Send-Key = <REDACTED-DERIVED-KEY>
+(8) eap_peap:   MS-MPPE-Recv-Key = <REDACTED-DERIVED-KEY>
 (8) eap_peap:   EAP-Message = 0x03090004
 (8) eap_peap:   Message-Authenticator = 0x00000000000000000000000000000000
 (8) eap_peap:   User-Name = "bob"
@@ -44,8 +44,8 @@
 (8) eap_peap:   Service-Type = Framed-User
 (8) eap_peap:   MS-MPPE-Encryption-Policy = Encryption-Allowed
 (8) eap_peap:   MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed
-(8) eap_peap:   MS-MPPE-Send-Key = 0x69ed51b7b6fe5df296a529dbb136fcc1
-(8) eap_peap:   MS-MPPE-Recv-Key = 0x5d578b1bf11142925e0749e3d4d8f38b
+(8) eap_peap:   MS-MPPE-Send-Key = <REDACTED-DERIVED-KEY>
+(8) eap_peap:   MS-MPPE-Recv-Key = <REDACTED-DERIVED-KEY>
 (8) eap_peap:   EAP-Message = 0x03090004
 (8) eap_peap:   Message-Authenticator = 0x00000000000000000000000000000000
 (8) eap_peap:   User-Name = "bob"
@@ -159,8 +159,8 @@ Thread 1 handling request 9, (2 handled so far)
 (9)     } # policy remove_reply_message_if_eap = noop
 (9)   } # post-auth = noop
 (9) Sent Access-Accept Id 10 from 10.1.1.50:1812 to 10.1.1.100:1645 length 0
-(9)   MS-MPPE-Recv-Key = 0xdac331352055b5bc72caedb99f9bf011844d21a5c2390337e3200a0f7bcc7ea8
-(9)   MS-MPPE-Send-Key = 0x8347319be722ba6eda3c4192a45ebf7a9f7a252b575f08c1413ad4d8dd9c3fb2
+(9)   MS-MPPE-Recv-Key = <REDACTED-DERIVED-KEY>
+(9)   MS-MPPE-Send-Key = <REDACTED-DERIVED-KEY>
 (9)   EAP-Message = 0x030a0004
 (9)   Message-Authenticator = 0x00000000000000000000000000000000
 (9)   User-Name = "bob"

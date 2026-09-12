@@ -1,23 +1,10 @@
-# Architecture Notes - TACACS+ and 802.1X AAA Lab
+# Architecture
 
-## Lab Topology
+| Path | Components | Protocols |
+| --- | --- | --- |
+| Device administration | Client, R1, TACACS+ server | TACACS+ over TCP/49 |
+| Port access | Supplicant, IOSvL2 switch, RADIUS server | EAPOL and RADIUS |
 
-The lab has two parts: an R1 administrative access topology with a TACACS+ server and Telnet client, and an 802.1X topology with a supplicant host, IOSvL2 authenticator switch, unauthenticated PC, and RADIUS server.
+`configs/r1-tacacs.cfg.template` configures TACACS+ authentication, exec authorization, command authorization, and accounting on R1. `configs/switch-8021x.cfg.template` configures RADIUS and 802.1X on the switch.
 
-## Evidence Flow
-
-Router/switch outputs, TACACS+ logs, RADIUS logs, and EAPOL/RADIUS packet summaries were preserved as text evidence. Raw packet captures are excluded.
-
-## Publication Boundary
-
-The repository keeps report source and selected reviewed evidence. It deliberately excludes:
-
-- raw TACACS+/EAPOL/RADIUS PCAP files
-- course lab guide PDFs
-- GNS3 project IDs
-- licensed network images
-- real credentials outside lab defaults
-
-## Reproduction Assumptions
-
-The lab was executed in GNS3 using Cisco/GNS3 appliances and Linux containers. Re-running the full topology requires local access to those appliances and the original lab guide.
+The TACACS+ service in `src/tacacs_server/` is limited to the protocol paths used by this topology. It requires environment-provided shared secrets and passwords.

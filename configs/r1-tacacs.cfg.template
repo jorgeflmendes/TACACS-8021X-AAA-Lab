@@ -1,0 +1,38 @@
+hostname R1
+no ip domain-lookup
+ip domain-name saar.local
+
+interface FastEthernet0/0
+ description TACACS network
+ ip address 10.0.0.254 255.255.255.0
+ no shutdown
+
+interface FastEthernet0/1
+ description Client network
+ ip address 10.0.1.254 255.255.255.0
+ no shutdown
+
+aaa new-model
+aaa session-id common
+username admin privilege 15 secret 0 {{LOCAL_ADMIN_PASSWORD}}
+aaa authentication login CONSOLE local
+aaa authorization exec CONSOLE local
+
+tacacs server Server-T
+ address ipv4 10.0.0.1
+ key {{TACACS_KEY}}
+
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa authorization commands 15 default group tacacs+ if-authenticated
+aaa accounting exec default start-stop group tacacs+
+
+line con 0
+ login authentication CONSOLE
+ authorization exec CONSOLE
+
+line vty 0 4
+ login authentication default
+ transport input telnet ssh
+
+end

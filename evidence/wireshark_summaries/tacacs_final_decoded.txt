@@ -1,4 +1,4 @@
-WIRESHARK - TACACS+ DECODED WITH KEY "saarKey"
+WIRESHARK - TACACS+ DECODED WITH A REDACTED SHARED SECRET
 Columns: time source -> destination type seq flags session length fields
 
 01. 1778089822.722043 10.0.0.254:58787 -> 10.0.0.1:49 TACACS+ Authentication seq=1 flags=0x00 encrypted_body=True session=0x54b9673a len=20
